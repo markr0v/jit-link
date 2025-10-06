@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .containerLogin {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #ccc;
+            margin-top: 50px;
+        }
+        .containerLogin img {
+            display: block;
+            margin: 0 auto;
+        }
+        .containerLogin h2 {
+            margin-top: 20px;
+        }
+        .containerLogin input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 5%;
+        }
+        .justify-links-container {
+            display: flex;
+            justify-content: space-between;
+            width: calc(100% - 20px);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .justify-links a {
+            flex: 1;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+        }
+        h4 {
+            margin-bottom: -20px;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+        }
+        input, select, button {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .button-orange {
+            background-color: orange;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            width: calc(100% - 20px);
+        }
+        .button-orange:hover {
+            background-color: #E67F27;
+        }
+        .button-grey {
+            background-color: rgb(179, 179, 179);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            width: calc(100% - 20px);
+        }
+        .button-grey:hover {
+            background-color: #7c7c7c;
+        }
+
+        .user-data {
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .form-group label {
+            flex: 1;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input,
+        .form-group select {
+            flex: 2;
+        }
+        .form-group .radio-group {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group .radio-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .form-group .radio-group input {
+            margin-right: 5px;
+        }
+        .form-group .radio-group input[type="radio"] {
+            margin-top: 0;
+        }
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .button-container button {
+            flex: 1;
+            margin-right: 10px;
+        }
+        .button-container button:last-child {
+            margin-right: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="registrationContainer">
+        <img src="https://gkipalsigunung.org/img/GKI%20Palsigunung%20Circle.png" width="200" height="200">
+        <h2>Registrasi Akun</h2>
+        <form id="registrationForm">
+            <!-- Form fields will be populated here -->
+        </form>
+        <button class="button-orange" onclick="registerUser()">Daftar</button>
+        <br><br>
+        <div class="justify-links-container">
+            <a href="#">Sudah memiliki akun? Masuk disini</a>
+        </div>
+        <div class="user-data hidden" id="registrationMessage"></div>
+    </div>
+
+    <!-- Add Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    
+    <script>
+      // Replace with your Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyDviX438xHr7JcLoq5iVSdXUzLTCXGEmg0",
+        authDomain: "gki-palsigunung-db.firebaseapp.com",
+        databaseURL: "https://gki-palsigunung-db-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "gki-palsigunung-db",
+        storageBucket: "gki-palsigunung-db.appspot.com",
+        messagingSenderId: "949868616027",
+        appId: "1:949868616027:web:5b0060b046eb634054a27e",
+        measurementId: "G-QMXNRCF22X"
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+
+      async function fetchUserData() {
+          try {
+              const snapshot = await firebase.database().ref('/Jemaat').once('value');
+              return snapshot.val();
+          } catch (error) {
+              console.error('Error fetching user data:', error);
+          }
+      }
+
+      function formatDateForInput(dateStr) {
+          const [day, month, year] = dateStr.split('/');
+          return `${year}-${month}-${day}`;
+      }
+
+      function formatDateForStorage(dateStr) {
+          if (!dateStr) return ''; // Return empty string if dateStr is empty
+          const [day, month, year] = dateStr.split('/').map(part => part.padStart(2, '0'));
+          return `${year}-${month}-${day}`;
+      }
+
+      function createInputField(type, name, value, placeholder, readonly = false) {
+          const input = document.createElement('input');
+          input.type = type;
+          input.name = name;
+          if (type === 'date' && value) {
+              value = formatDateForInput(value); // Convert to DD/MM/YYYY for date input
+          }
+          input.value = value;
+          input.placeholder = placeholder;
+          if (readonly) input.readOnly = true;
+          return input;
+      }
+
+      function createRadioButton(name, options, selectedValue) {
+          const div = document.createElement('div');
+          div.className = 'radio-group';
+
+          options.forEach(option => {
+              const label = document.createElement('label');
+              const input = document.createElement('input');
+              input.type = 'radio';
+              input.name = name;
+              input.value = option;
+              if (option === selectedValue) input.checked = true;
+              label.appendChild(input);
+              label.appendChild(document.createTextNode(option));
+              div.appendChild(label);
+          });
+
+          return div;
+      }
+
+      function createDataList(name, options, value, placeholder) {
+          const input = document.createElement('input');
+          input.setAttribute('list', name);
+          input.name = name;
+          input.value = value;
+          input.placeholder = placeholder;
+
+          input.addEventListener('focus', function() {
+              if (input.value === placeholder) {
+                  input.value = '';
+                  input.style.color = 'black';
+              }
+          });
+
+          input.addEventListener('blur', function() {
+              if (input.value === '') {
+                  input.value = placeholder;
+                  input.style.color = 'grey';
+              }
+          });
+
+          if (input.value === placeholder) {
+              input.style.color = 'grey';
+          }
+
+          const dataList = document.createElement('datalist');
+          dataList.id = name;
+
+          options.forEach(option => {
+            const opt = document.createElement('option');
+              opt.value = option;
+              dataList.appendChild(opt);
+          });
+
+          const wrapper = document.createElement('div');
+          wrapper.appendChild(input);
+          wrapper.appendChild(dataList);
+
+          return wrapper;
+      }
+
+      function populateForm(userData) {
+          const form = document.getElementById('registrationForm');
+          form.innerHTML = '';
+
+          const fields = [
+              { type: 'text', name: 'Email', placeholder: 'Email', value: userData?.Email || '' },
+              { type: 'text', name: 'NIA', placeholder: 'NIA', value: userData?.NIA || '' },
+              { type: 'text', name: 'Nama', placeholder: 'Nama', value: userData?.Nama || '' },
+              { type: 'password', name: 'PW', placeholder: 'Password', value: userData?.PW || '' }
+          ];
+
+          fields.forEach(field => {
+              const formGroup = document.createElement('div');
+              formGroup.className = 'form-group';
+
+              const label = document.createElement('label');
+              label.textContent = field.placeholder;
+
+              const input = createInputField(field.type, field.name, field.value, field.placeholder);
+
+              formGroup.appendChild(label);
+              formGroup.appendChild(input);
+              form.appendChild(formGroup);
+          });
+      }
+
+      async function registerUser() {
+          const form = document.getElementById('registrationForm');
+          const formData = new FormData(form);
+
+          const newUser = {
+              Email: formData.get('Email'),
+              NIA: formData.get('NIA'),
+              Nama: formData.get('Nama'),
+              PW: formData.get('PW')
+          };
+
+          try {
+              const userData = await fetchUserData();
+              const totalData = userData ? Object.keys(userData).length : 0;
+              const newUserKey = totalData; // Set new user key based on the total count (0-indexed)
+
+              await firebase.database().ref(`/Jemaat/${newUserKey}`).set(newUser);
+
+              const message = document.getElementById('registrationMessage');
+              message.textContent = 'User successfully registered!';
+              message.classList.remove('hidden');
+          } catch (error) {
+              console.error('Error registering user:', error);
+          }
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+          try {
+              const userData = await fetchUserData();
+              populateForm(userData);
+          } catch (error) {
+              console.error('Error loading initial data:', error);
+          }
+      });
+    </script>
+</body>
+</html>
+

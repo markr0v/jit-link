@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markro's Data Table</title>
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        cursor: pointer;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+</style>
+</head>
+<body>
+
+<table id="dataTable">
+    <thead>
+        <tr>
+            <th>NIA <input type="text" id="filterNIA" onkeyup="filterTable(0, 'NIA')"></th>
+            <th>Nama Lengkap <input type="text" id="filterNama" onkeyup="filterTable(1, 'Nama')"></th>
+            <th>Tempat Lahir <input type="text" id="filterTempat" onkeyup="filterTable(2, 'Tempat')"></th>
+            <th>Tanggal Lahir <input type="text" id="filterTanggal" onkeyup="filterTable(3, 'Tanggal')"></th>
+            <th>Jenis Kelamin <input type="text" id="filterJenis" onkeyup="filterTable(4, 'Jenis')"></th>
+            <th>Pekerjaan <input type="text" id="filterPekerjaan" onkeyup="filterTable(5, 'Pekerjaan')"></th>
+            <th>Status Dalam Keluarga <input type="text" id="filterStatus" onkeyup="filterTable(6, 'Status')"></th>
+            <th>Nama Ayah <input type="text" id="filterAyah" onkeyup="filterTable(7, 'Ayah')"></th>
+            <th>Nama Ibu <input type="text" id="filterIbu" onkeyup="filterTable(8, 'Ibu')"></th>
+            <th>Nomor Telepon <input type="text" id="filterTelepon" onkeyup="filterTable(9, 'Telepon')"></th>
+            <th>Status Dalam Gereja <input type="text" id="filterGereja" onkeyup="filterTable(10, 'Gereja')"></th>
+            <th>Tanggal Sidi <input type="text" id="filterSidi" onkeyup="filterTable(11, 'Sidi')"></th>
+            <th>PW <input type="text" id="filterPW" onkeyup="filterTable(12, 'PW')"></th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+  // Replace with your Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyDviX438xHr7JcLoq5iVSdXUzLTCXGEmg0",
+    authDomain: "gki-palsigunung-db.firebaseapp.com",
+    databaseURL: "https://gki-palsigunung-db-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "gki-palsigunung-db",
+    storageBucket: "gki-palsigunung-db.appspot.com",
+    messagingSenderId: "949868616027",
+    appId: "1:949868616027:web:5b0060b046eb634054a27e",
+    measurementId: "G-QMXNRCF22X"
+  };
+
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const database = app.database();
+
+    // Reference to your data
+    const dataRef = database.ref("Jemaat");
+
+    // Retrieve data and populate the table
+    dataRef.once("value", function(snapshot) {
+        snapshot.forEach(function(childSnapshot) {
+            const data = childSnapshot.val();
+            const tableRow = document.createElement("tr");
+            tableRow.innerHTML = `
+                <td id="NIA_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'NIA', '${data.NIA}')">${data.NIA}</td>
+                <td id="Nama_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Nama', '${data['Nama Lengkap']}')">${data['Nama Lengkap']}</td>
+                <td id="Tempat_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Tempat', '${data['Tempat Lahir']}')">${data['Tempat Lahir']}</td>
+                <td id="Tanggal_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Tanggal', '${data['Tanggal Lahir']}')">${data['Tanggal Lahir']}</td>
+                <td id="Jenis_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Jenis', '${data['Jenis Kelamin']}')">${data['Jenis Kelamin']}</td>
+                <td id="Pekerjaan_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Pekerjaan', '${data['Pekerjaan']}')">${data['Pekerjaan']}</td>
+                <td id="Status_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Status', '${data['Status Dalam Keluarga']}')">${data['Status Dalam Keluarga']}</td>
+                <td id="Ayah_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Ayah', '${data['Nama Ayah']}')">${data['Nama Ayah']}</td>
+                <td id="Ibu_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Ibu', '${data['Nama Ibu']}')">${data['Nama Ibu']}</td>
+                <td id="Telepon_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Telepon', '${data['Nomor Telepon']}')">${data['Nomor Telepon']}</td>
+                <td id="Gereja_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Gereja', '${data['Status Dalam Gereja']}')">${data['Status Dalam Gereja']}</td>
+                <td id="Sidi_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Sidi', '${data['Tanggal Sidi']}')">${data['Tanggal Sidi']}</td>
+                <td id="PW_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'PW', '${data.PW}')">${data.PW}</td>
+            `;
+            document.getElementById("tableBody").appendChild(tableRow);
+        });
+    });
+
+    // Function to edit data
+    function editData(key, field, currentValue) {
+        const newValue = prompt(`Enter new value for ${field}`, currentValue);
+        if (newValue !== null && newValue !== currentValue) {
+            firebase.database().ref(`Jemaat/${key}/${field}`).set(newValue);
+            document.getElementById(`${field}_${key}`).textContent = newValue;
+        }
+    }
+
+    // Function to filter table
+    function filterTable(columnIndex, fieldName) {
+        const input = document.getElementById(`filter${fieldName}`);
+        const filter = input.value.toUpperCase();
+        const table = document.getElementById("dataTable");
+        const rows = table.getElementsByTagName("tr");
+        
+        // Loop through all table rows, and hide those who don't match the search query
+        for (let i = 0; i < rows.length; i++) {
+            const currentRow = rows[i].getElementsByTagName("td")[columnIndex];
+            if (currentRow) {
+                const txtValue = currentRow.textContent || currentRow.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    rows[i].style.display = "";
+                } else {
+                    rows[i].style.display = "none";
+                }
+            }       
+        }
+    }
+</script>
+
+</body>
+</html>

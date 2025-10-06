@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .containerLogin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 5%;
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+        }
+        input, select, button {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007BFF;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .user-data {
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .form-group label {
+            flex: 1;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input,
+        .form-group select {
+            flex: 2;
+        }
+        .form-group .radio-group {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group .radio-group label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+    }
+
+    .form-group .radio-group input {
+        margin-right: 5px;
+    }
+
+    .form-group .radio-group input[type="radio"] {
+        margin-top: 0;
+    }
+    </style>
+</head>
+<body>
+    <div class="containerLogin" id="loginContainer">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="NIA">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <div class="user-data" id="loginMessage"></div>
+    </div>
+    
+    <div class="container hidden" id="userContainer">
+        <h2>Data Jemaat</h2><br>
+        <form id="userForm">
+            <!-- Form fields will be populated here -->
+        </form>
+        <button type="button" onclick="updateUser()">Update</button>
+        <button type="button" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Add Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    
+    <script>
+      // Replace with your Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyDviX438xHr7JcLoq5iVSdXUzLTCXGEmg0",
+        authDomain: "gki-palsigunung-db.firebaseapp.com",
+        databaseURL: "https://gki-palsigunung-db-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "gki-palsigunung-db",
+        storageBucket: "gki-palsigunung-db.appspot.com",
+        messagingSenderId: "949868616027",
+        appId: "1:949868616027:web:5b0060b046eb634054a27e",
+        measurementId: "G-QMXNRCF22X"
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+
+      let currentUserKey = null;
+
+      async function fetchUserData() {
+          try {
+              const snapshot = await firebase.database().ref('/Jemaat').once('value');
+              return snapshot.val();
+          } catch (error) {
+              console.error('Error fetching user data:', error);
+          }
+      }
+
+      async function login() {
+          const username = document.getElementById('username').value;
+          const password = document.getElementById('password').value;
+          const userData = await fetchUserData();
+
+          const userKey = Object.keys(userData).find(key => {
+              const user = userData[key];
+              return String(user.NIA) === username && user.PW === password;
+          });
+
+          if (userKey) {
+              currentUserKey = userKey;
+              const user = userData[userKey];
+              document.getElementById('loginContainer').classList.add('hidden');
+              document.getElementById('userContainer').classList.remove('hidden');
+              populateUserForm(user);
+          } else {
+              document.getElementById('loginMessage').innerHTML = '<p style="color: red;">Invalid NIA or Password</p>';
+          }
+      }
+
+      function createInputField(type, name, value, placeholder, readonly = false) {
+          const input = document.createElement('input');
+          input.type = type;
+          input.name = name;
+          input.value = value;
+          input.placeholder = placeholder;
+          if (readonly) input.readOnly = true;
+          return input;
+      }
+
+      function createRadioButton(name, options, selectedValue) {
+          const div = document.createElement('div');
+          div.className = 'radio-group';
+
+          options.forEach(option => {
+              const label = document.createElement('label');
+              const input = document.createElement('input');
+              input.type = 'radio';
+              input.name = name;
+              input.value = option;
+              if (option === selectedValue) input.checked = true;
+              label.appendChild(input);
+              label.appendChild(document.createTextNode(option));
+              div.appendChild(label);
+          });
+
+          return div;
+      }
+
+      function createDropdown(name, options, selectedValue) {
+          const select = document.createElement('select');
+          select.name = name;
+          options.forEach(option => {
+              const opt = document.createElement('option');
+              opt.value = option;
+              opt.text = option;
+              if (option === selectedValue) opt.selected = true;
+              select.appendChild(opt);
+          });
+          return select;
+      }
+
+      function populateUserForm(user) {
+          const form = document.getElementById('userForm');
+          form.innerHTML = ''; // Clear any existing form fields
+
+          const fields = [
+              { key: "NIA", type: "text", readonly: true },
+              { key: "Nama Lengkap", type: "text", pattern: "[A-Za-z ]*" },
+              { key: "Nama Panggilan", type: "text", pattern: "[A-Za-z ]*" },
+              { key: "NIK", type: "text", pattern: "\\d*" },
+              { key: "Tempat Lahir", type: "text", pattern: "[A-Za-z ]*" },
+              { key: "Tanggal Lahir", type: "text", pattern: "\\d{2}/\\d{2}/\\d{4}" },
+              { key: "Jenis Kelamin", type: "dropdown", options: ["Laki-Laki", "Perempuan"] },
+              { key: "Golongan Darah", type: "dropdown", options: ["A", "B", "O", "AB"] },
+              { key: "Alamat", type: "text" },
+              { key: "Lingkungan", type: "dropdown", options: ["1", "2", "3&6", "4", "7", "Ciracas"] },
+              { key: "Status Perkawinan", type: "dropdown", options: ["Kawin", "Belum Kawin", "Cerai Hidup", "Cerai Mati"] },
+              { key: "Pendidikan", type: "dropdown", options: ["SD", "SMP", "SMA/SMK", "Diploma", "S1", "S2", "S3"] },
+              { key: "Pekerjaan", type: "text", pattern: "[A-Za-z ]*" },
+              { key: "Suku", type: "dropdown", options: ["Jawa", "Batak", "Toraja", "Tionghoa", "Minahasa", "Ambon", "Papua", "Sunda", "Lainnya"] },
+              { key: "Status Dalam Keluarga", type: "dropdown", options: ["Kepala Keluarga", "Ibu Rumah Tangga", "Anak"] },
+              { key: "Nama Ayah", type: "text", pattern: "[A-Za-z ]*" },
+              { key: "Nama Ibu", type: "text", pattern: "[A-Za-z ]*" },
+              { key: "Nomor Telepon", type: "text", pattern: "08\\d*" },
+              { key: "E-mail", type: "email" },
+              { key: "Status Jemaat", type: "dropdown", options: ["Jemaat Terdaftar", "Simpatisan"] },
+              { key: "Status Dalam Gereja", type: "dropdown", options: ["Anggota Sidi", "Anggota Baptis"] },
+              { key: "Tanggal Baptis", type: "text", pattern: "\\d{2}/\\d{2}/\\d{4}" },
+              { key: "Gereja Baptis", type: "dropdown", options: ["GKI Palsigunung", "Lainnya"] },
+              { key: "Pendeta Baptis", type: "dropdown", options: ["Pdt. Em. Patriabara", "Pdt. Johanes I. Tuwaidan", "Pdt. Boas P. Tarigan", "Lainnya"] },
+              { key: "Tanggal Sidi", type: "text", pattern: "\\d{2}/\\d{2}/\\d{4}" },
+              { key: "Gereja Sidi", type: "dropdown", options: ["GKI Palsigunung", "Lainnya"] },
+              { key: "Pendeta Sidi", type: "dropdown", options: ["Pdt. Em. Patriabara", "Pdt. Johanes I. Tuwaidan", "Pdt. Boas P. Tarigan", "Lainnya"] },
+              { key: "Tanggal Pernikahan", type: "text", pattern: "\\d{2}/\\d{2}/\\d{4}" },
+              { key: "Gereja Pernikahan", type: "dropdown", options: ["GKI Palsigunung", "Lainnya"] },
+              { key: "Pendeta Pernikahan", type: "dropdown", options: ["Pdt. Em. Patriabara", "Pdt. Johanes I. Tuwaidan", "Pdt. Boas P. Tarigan", "Lainnya"] },
+              { key: "Nama Pasangan", type: "text", pattern: "[A-Za-z ]*" },
+          ];
+
+          fields.forEach(field => {
+              if (user.hasOwnProperty(field.key)) {
+                  const formGroup = document.createElement('div');
+                  formGroup.className = 'form-group';
+
+                  const label = document.createElement('label');
+                  label.textContent = field.key;
+                  formGroup.appendChild(label);
+
+                  let inputElement;
+
+                  if (field.type === 'radio') {
+                      inputElement = createRadioButton(field.key, field.options, user[field.key]);
+                  } else if (field.type === 'dropdown') {
+                      inputElement = createDropdown(field.key, field.options, user[field.key]);
+                  } else {
+                      inputElement = createInputField(field.type, field.key, user[field.key], field.key, field.readonly);
+                      if (field.pattern) {
+                          inputElement.pattern = field.pattern;
+                      }
+                  }
+
+                  formGroup.appendChild(inputElement);
+                  form.appendChild(formGroup);
+              }
+          });
+      }
+
+      async function updateUser() {
+          const form = document.getElementById('userForm');
+          const updatedUser = {};
+
+          for (let i = 0; i < form.elements.length; i++) {
+              const input = form.elements[i];
+              if (input.name) {
+                  updatedUser[input.name] = input.value;
+              }
+          }
+
+          // Ensure the NIA and PW fields are not lost during the update
+          updatedUser['NIA'] = form.elements['NIA'].value;
+          updatedUser['PW'] = (await firebase.database().ref(`/Jemaat/${currentUserKey}/PW`).once('value')).val();
+
+          try {
+              await firebase.database().ref(`/Jemaat/${currentUserKey}`).update(updatedUser);
+              alert('User data updated successfully');
+          } catch (error) {
+              console.error('Error updating user data:', error);
+          }
+      }
+
+      function logout() {
+          currentUserKey = null;
+          document.getElementById('loginContainer').classList.remove('hidden');
+          document.getElementById('userContainer').classList.add('hidden');
+      }
+    </script>
+</body>
+</html>
+                       

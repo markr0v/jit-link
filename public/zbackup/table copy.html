@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Jemaat</title>
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #ffa500;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap; /* Ensure header text is on a single line */
+    vertical-align: bottom; /* Align text to the bottom of the header cell */
+}
+
+thead tr:nth-child(2) th {
+    background-color: #fff;
+    padding: 5px 10px; /* Adjust padding for filter row */
+}
+
+th .filter-input {
+    width: 90%;
+    padding: 5px;
+    margin: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px; /* Slightly rounded border radius */
+    outline: none;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 5px auto 0 auto; /* Center the input field */
+    background-color: #f0f0f0; /* Light grey background color */
+}
+
+th .filter-input:focus {
+    border-color: #ffa500;
+    box-shadow: 0 0 5px rgba(255, 165, 0, 0.5);
+    background-color: #fff; /* Change background color to white on focus */
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    align-items: center;
+}
+
+.pagination button {
+    padding: 10px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.pagination button:hover {
+    background-color: #ffa500;
+    color: #fff;
+    border-color: #ffa500;
+}
+
+.pagination input {
+    width: 40px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.pagination input:focus {
+    border-color: #ffa500;
+    box-shadow: 0 0 5px rgba(255, 165, 0, 0.5);
+}
+
+</style>
+</head>
+<body>
+
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th style="text-align: center;">Nomor</th>
+                <th>NIA</th>
+                <th>PW (Password)</th>
+                <th>Nama Lengkap</th>
+                <th>Nama Panggilan</th>
+                <th>NIK</th>
+                <th>Tempat Lahir</th>
+                <th>Tanggal Lahir</th>
+                <th>Jenis Kelamin</th>
+                <th>Golongan Darah</th>
+                <th>Alamat</th>
+                <th>Lingkungan</th>
+                <th>Status Perkawinan</th>
+                <th>Pendidikan</th>
+                <th>Pekerjaan</th>
+                <th>Suku</th>
+                <th>Status Dalam Keluarga</th>
+                <th>Nama Ayah</th>
+                <th>Nama Ibu</th>
+                <th>Nomor Telepon</th>
+                <th>E-mail</th>
+                <th>Status Jemaat</th>
+                <th>Status Dalam Gereja</th>
+                <th>Tanggal Baptis</th>
+                <th>Gereja Baptis</th>
+                <th>Pendeta Baptis</th>
+                <th>Tanggal Sidi</th>
+                <th>Gereja Sidi</th>
+                <th>Pendeta Sidi</th>
+                <th>Tanggal Pernikahan</th>
+                <th>Gereja Pernikahan</th>
+                <th>Pendeta Pernikahan</th>
+                <th>Nama Pasangan</th>
+            </tr>
+            <tr>
+                <th></th>
+                <th><input type="text" id="filterNIA" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterPW" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterNamaLengkap" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterNamaPanggilan" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterNIK" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterTempatLahir" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterTanggalLahir" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterJenisKelamin" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterGolonganDarah" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterAlamat" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterLingkungan" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterStatusPerkawinan" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterPendidikan" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterPekerjaan" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterSuku" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterStatusDalamKeluarga" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterNamaAyah" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterNamaIbu" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterNomorTelepon" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterE-mail" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterStatusJemaat" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterStatusDalamGereja" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterTanggalBaptis" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterGerejaBaptis" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterPendetaBaptis" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterTanggalSidi" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterGerejaSidi" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterPendetaSidi" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterTanggalPernikahan" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterGerejaPernikahan" class="filter-input" onkeyup="applyFilter()"></th>
+                <th><input type="text" id="filterPendetaPernikahan" class="filter-input" onkeyup="applyFilter()"></th>   
+                <th><input type="text" id="filterNamaPasangan" class="filter-input" onkeyup="applyFilter()"></th>               
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+    
+
+<div class="pagination">
+    <button id="firstPage" onclick="goToPage(0)">Awal</button>
+    <button id="prevPage" onclick="changePage(-1)">Kembali</button>
+    <span>Halaman Ke <input type="number" id="currentPage" value="1" onchange="goToPage(this.value - 1)"> dari <span id="totalPages"></span></span>
+    <button id="nextPage" onclick="changePage(1)">Lanjut</button>
+    <button id="lastPage" onclick="goToPage(totalPages - 1)">Akhir</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+    // Replace with your Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDviX438xHr7JcLoq5iVSdXUzLTCXGEmg0",
+        authDomain: "gki-palsigunung-db.firebaseapp.com",
+        databaseURL: "https://gki-palsigunung-db-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "gki-palsigunung-db",
+        storageBucket: "gki-palsigunung-db.appspot.com",
+        messagingSenderId: "949868616027",
+        appId: "1:949868616027:web:5b0060b046eb634054a27e",
+        measurementId: "G-QMXNRCF22X"
+    };
+
+// Initialize Firebase
+const app = firebase.initializeApp(firebaseConfig);
+const database = app.database();
+
+const dataRef = database.ref("Jemaat");
+
+const rowsPerPage = 15;
+let currentPage = 0;
+let totalPages = 0;
+let data = [];
+let filteredData = [];
+
+dataRef.once("value", function(snapshot) {
+    data = [];
+    snapshot.forEach(function(childSnapshot) {
+        data.push({ key: childSnapshot.key, ...childSnapshot.val() });
+    });
+    filteredData = data; // Initially, all data is included in filteredData
+    totalPages = Math.ceil(filteredData.length / rowsPerPage);
+    document.getElementById("totalPages").textContent = totalPages;
+    renderTable();
+});
+
+function renderTable() {
+    const start = currentPage * rowsPerPage;
+    const end = start + rowsPerPage;
+    const displayData = filteredData.slice(start, end);
+
+    const tableBody = document.getElementById("tableBody");
+    tableBody.innerHTML = "";
+    displayData.forEach((item, index) => {
+        const tableRow = document.createElement("tr");
+        tableRow.innerHTML = `
+            <td style="text-align: center;">${start + index + 1}</td>
+            <td style="text-align: center;">${item.NIA}</td>
+            <td>${item.PW}</td>
+            <td>${item['Nama Lengkap']}</td>
+            <td>${item['Nama Panggilan']}</td>
+            <td style="text-align: center;">${item['NIK']}</td>
+            <td style="text-align: center;">${item['Tempat Lahir']}</td>
+            <td style="text-align: center;">${item['Tanggal Lahir']}</td>
+            <td style="text-align: center;">${item['Jenis Kelamin']}</td>
+            <td style="text-align: center;">${item['Golongan Darah']}</td>
+            <td>${item['Alamat']}</td>
+            <td style="text-align: center;">${item['Lingkungan']}</td>
+            <td style="text-align: center;">${item['Status Perkawinan']}</td>
+            <td style="text-align: center;">${item['Pendidikan']}</td>
+            <td style="text-align: center;">${item['Pekerjaan']}</td>
+            <td style="text-align: center;">${item['Suku']}</td>
+            <td style="text-align: center;">${item['Status Dalam Keluarga']}</td>
+            <td>${item['Nama Ayah']}</td>
+            <td>${item['Nama Ibu']}</td>
+            <td style="text-align: center;">${item['Nomor Telepon']}</td>
+            <td style="text-align: center;">${item['E-mail']}</td>
+            <td style="text-align: center;">${item['Status Jemaat']}</td>
+            <td style="text-align: center;">${item['Status Dalam Gereja']}</td>
+            <td style="text-align: center;">${item['Tanggal Baptis']}</td>
+            <td>${item['Gereja Baptis']}</td>
+            <td>${item['Pendeta Baptis']}</td>
+            <td style="text-align: center;">${item['Tanggal Sidi']}</td>
+            <td>${item['Gereja Sidi']}</td>
+            <td>${item['Pendeta Sidi']}</td>
+            <td style="text-align: center;">${item['Tanggal Pernikahan']}</td>
+            <td>${item['Gereja Pernikahan']}</td>
+            <td>${item['Pendeta Pernikahan']}</td>
+            <td>${item['Nama Pasangan']}</td>
+        `;
+        tableBody.appendChild(tableRow);
+    });
+
+    document.getElementById("prevPage").disabled = currentPage === 0;
+    document.getElementById("nextPage").disabled = end >= filteredData.length;
+    document.getElementById("currentPage").value = currentPage + 1;
+}
+
+function changePage(direction) {
+    currentPage += direction;
+    renderTable();
+}
+
+function goToPage(pageNumber) {
+    currentPage = Math.max(0, Math.min(pageNumber, totalPages - 1));
+    renderTable();
+}
+
+function applyFilter() {
+    const filters = {
+        NIA: document.getElementById("filterNIA").value.toUpperCase(),
+        PW: document.getElementById("filterPW").value.toUpperCase(),
+        'Nama Lengkap': document.getElementById("filterNamaLengkap").value.toUpperCase(),
+        'Nama Panggilan': document.getElementById("filterNamaPanggilan").value.toUpperCase(),
+        'NIK': document.getElementById("filterNIK").value.toUpperCase(),
+        'Tempat Lahir': document.getElementById("filterTempatLahir").value.toUpperCase(),
+        'Tanggal Lahir': document.getElementById("filterTanggalLahir").value.toUpperCase(),
+        'Jenis Kelamin': document.getElementById("filterJenisKelamin").value.toUpperCase(),
+        'Golongan Darah': document.getElementById("filterGolonganDarah").value.toUpperCase(),
+        'Alamat': document.getElementById("filterAlamat").value.toUpperCase(),
+        'Lingkungan': document.getElementById("filterLingkungan").value.toUpperCase(),
+        'Status Perkawinan': document.getElementById("filterStatusPerkawinan").value.toUpperCase(),
+        'Pendidikan': document.getElementById("filterPendidikan").value.toUpperCase(),
+        'Pekerjaan': document.getElementById("filterPekerjaan").value.toUpperCase(),
+        'Suku': document.getElementById("filterSuku").value.toUpperCase(),
+        'Status Dalam Keluarga': document.getElementById("filterStatusDalamKeluarga").value.toUpperCase(),
+        'Nama Ayah': document.getElementById("filterNamaAyah").value.toUpperCase(),
+        'Nama Ibu': document.getElementById("filterNamaIbu").value.toUpperCase(),
+        'Nomor Telepon': document.getElementById("filterNomorTelepon").value.toUpperCase(),
+        'E-mail': document.getElementById("filterE-mail").value.toUpperCase(),
+        'Status Jemaat': document.getElementById("filterStatusJemaat").value.toUpperCase(),
+        'Status Dalam Gereja': document.getElementById("filterStatusDalamGereja").value.toUpperCase(),
+        'Tanggal Baptis': document.getElementById("filterTanggalBaptis").value.toUpperCase(),
+        'Gereja Baptis': document.getElementById("filterGerejaBaptis").value.toUpperCase(),
+        'Pendeta Baptis': document.getElementById("filterPendetaBaptis").value.toUpperCase(),
+        'Tanggal Sidi': document.getElementById("filterTanggalSidi").value.toUpperCase(),
+        'Gereja Sidi': document.getElementById("filterGerejaSidi").value.toUpperCase(),
+        'Pendeta Sidi': document.getElementById("filterPendetaSidi").value.toUpperCase(),
+        'Tanggal Pernikahan': document.getElementById("filterTanggalPernikahan").value.toUpperCase(),
+        'Gereja Pernikahan': document.getElementById("filterGerejaPernikahan").value.toUpperCase(),
+        'Pendeta Pernikahan': document.getElementById("filterPendetaPernikahan").value.toUpperCase(),
+        'Nama Pasangan': document.getElementById("filterNamaPasangan").value.toUpperCase(),         
+    };
+
+    filteredData = data.filter(item => {
+        return Object.keys(filters).every(key => {
+            return item[key]?.toString().toUpperCase().includes(filters[key]);
+        });
+    });
+
+        totalPages = Math.ceil(filteredData.length / rowsPerPage);
+        document.getElementById("totalPages").textContent = totalPages;
+        currentPage = 0;
+        renderTable();
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .containerLogin {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #ccc;
+            margin-top: 50px;
+        }
+        .containerLogin img {
+            display: block;
+            margin: 0 auto;
+        }
+        .containerLogin h2 {
+            margin-top: 20px;
+        }
+        .containerLogin input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 5%;
+        }
+        .justify-links-container {
+            display: flex;
+            justify-content: space-between;
+            width: calc(100% - 20px);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .justify-links a {
+            flex: 1;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+        }
+        h4 {
+            margin-bottom: -20px;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+        }
+        input, select, button {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .button-orange {
+            background-color: orange;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            width: calc(100% - 20px);
+        }
+        .button-orange:hover {
+            background-color: #E67F27;
+        }
+        .button-grey {
+            background-color: rgb(179, 179, 179);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            width: calc(100% - 20px);
+        }
+        .button-grey:hover {
+            background-color: #7c7c7c;
+        }
+
+        .user-data {
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .form-group label {
+            flex: 1;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input,
+        .form-group select {
+            flex: 2;
+        }
+        .form-group .radio-group {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group .radio-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .form-group .radio-group input {
+            margin-right: 5px;
+        }
+        .form-group .radio-group input[type="radio"] {
+            margin-top: 0;
+        }
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .button-container button {
+            flex: 1;
+            margin-right: 10px;
+        }
+        .button-container button:last-child {
+            margin-right: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="containerLogin" id="loginContainer">
+        <img src="https://gkipalsigunung.org/img/GKI%20Palsigunung%20Circle.png" width="200" height="200">
+        <h2>Selamat Datang</h2>
+        <input type="text" id="username" placeholder="NIA">
+        <input type="password" id="password" placeholder="Password">
+        <button class="button-orange" onclick="login()">Masuk</button>
+        <br><br>
+        <div class="justify-links-container">
+            <a href="#" style="color: #7c7c7c;">Lupa NIA/Password</a>
+            <a href="#" style="color: #7c7c7c;">Daftar Baru</a>
+        </div>
+        <div class="user-data" id="loginMessage"></div>
+    </div>
+    
+    <div class="container hidden" id="userContainer">
+        <h4>Data Jemaat/Simpatisan</h4><br><h2>GKI Palsigunung</h2><br>
+        <form id="userForm"></form>
+        <button class="button-orange" onclick="updateUser()" style="width: calc(100% - 0px);">Perbarui</button>
+        <button class="button-grey" onclick="logout()" style="width: calc(100% - 0px);">Keluar</button>
+    </div>
+
+    <!-- Add Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    
+    <script>
+        // Replace with your Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDviX438xHr7JcLoq5iVSdXUzLTCXGEmg0",
+            authDomain: "gki-palsigunung-db.firebaseapp.com",
+            databaseURL: "https://gki-palsigunung-db-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "gki-palsigunung-db",
+            storageBucket: "gki-palsigunung-db.appspot.com",
+            messagingSenderId: "949868616027",
+            appId: "1:949868616027:web:5b0060b046eb634054a27e",
+            measurementId: "G-QMXNRCF22X"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        const fields = [
+            { key: "NIA", type: "text", readonly: true },
+            { key: "Nama Lengkap", type: "text", pattern: "[A-Za-z ]*" },
+            { key: "Nama Panggilan", type: "text", pattern: "[A-Za-z ]*" },
+            { key: "NIK", type: "text", pattern: "\\d*" },
+            { key: "Tempat Lahir", type: "text", pattern: "[A-Za-z ]*" },
+            { key: "Tanggal Lahir", type: "date" },
+            { key: "Jenis Kelamin", type: "datalist", options: ["Laki-Laki", "Perempuan"], placeholder: "Jenis Kelamin" },
+            { key: "Golongan Darah", type: "datalist", options: ["A", "B", "O", "AB"], placeholder: "Golongan Darah" },
+            { key: "Alamat", type: "text" },
+            { key: "Lingkungan", type: "datalist", options: ["1", "2", "3&6", "4", "7", "Ciracas"], placeholder: "Lingkungan" },
+            { key: "Status Perkawinan", type: "datalist", options: ["Kawin", "Belum Kawin", "Cerai Hidup", "Cerai Mati"], placeholder: "Status Perkawinan" },
+            { key: "Pendidikan", type: "datalist", options: ["SD", "SMP", "SMA/SMK", "Diploma", "S1", "S2", "S3"], placeholder: "Pendidikan" },
+            { key: "Pekerjaan", type: "text", pattern: "[A-Za-z ]*" },
+            { key: "Suku", type: "datalist", options: ["Jawa", "Batak", "Toraja", "Tionghoa", "Minahasa", "Ambon", "Papua", "Sunda"], placeholder: "Suku" },
+            { key: "Status Dalam Keluarga", type: "datalist", options: ["Kepala Keluarga", "Ibu Rumah Tangga", "Anak"], placeholder: "Status Dalam Keluarga" },
+            { key: "Nama Ayah", type: "text", pattern: "[A-Za-z ]*" },
+            { key: "Nama Ibu", type: "text", pattern: "[A-Za-z ]*" },
+            { key: "Nomor Telepon", type: "text", pattern: "08\\d*" },
+            { key: "E-mail", type: "email" },
+            { key: "Status Jemaat", type: "datalist", options: ["Jemaat Terdaftar", "Simpatisan"], placeholder: "Status Jemaat" },
+            { key: "Status Dalam Gereja", type: "datalist", options: ["Anggota Sidi", "Anggota Baptis"], placeholder: "Status Dalam Gereja" },
+            { key: "Tanggal Baptis", type: "date" },
+            { key: "Gereja Baptis", type: "datalist", options: ["GKI Palsigunung"], placeholder: "Gereja Baptis" },
+            { key: "Pendeta Baptis", type: "datalist", options: ["Pdt. Em. Patriabara", "Pdt. Johanes I. Tuwaidan", "Pdt. Boas P. Tarigan"], placeholder: "Pendeta Baptis" },
+            { key: "Tanggal Sidi", type: "date" },
+            { key: "Gereja Sidi", type: "datalist", options: ["GKI Palsigunung"], placeholder: "Gereja Sidi" },
+            { key: "Pendeta Sidi", type: "datalist", options: ["Pdt. Em. Patriabara", "Pdt. Johanes I. Tuwaidan", "Pdt. Boas P. Tarigan"], placeholder: "Pendeta Sidi" },
+            { key: "Tanggal Pernikahan", type: "date" },
+            { key: "Gereja Pernikahan", type: "datalist", options: ["GKI Palsigunung"], placeholder: "Gereja Pernikahan" },
+            { key: "Pendeta Pernikahan", type: "datalist", options: ["Pdt. Em. Patriabara", "Pdt. Johanes I. Tuwaidan", "Pdt. Boas P. Tarigan"], placeholder: "Pendeta Pernikahan" },
+            { key: "Nama Pasangan", type: "text", pattern: "[A-Za-z ]*" },
+        ];
+
+        let currentUserKey = null;
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username && password) {
+                firebase.database().ref('/Jemaat').orderByChild('NIA').equalTo(username).once('value', snapshot => {
+                    const userData = snapshot.val();
+                    if (userData) {
+                        const userKey = Object.keys(userData)[0];
+                        const user = userData[userKey];
+                        if (user.Password === password) {
+                            currentUserKey = userKey;
+                            document.getElementById('loginContainer').classList.add('hidden');
+                            document.getElementById('userContainer').classList.remove('hidden');
+                            populateUserForm(user);
+                        } else {
+                            alert('Password salah');
+                        }
+                    } else {
+                        alert('User tidak ditemukan');
+                    }
+                });
+            } else {
+                alert('Silakan masukkan NIA dan Password');
+            }
+        }
+
+        function createInputField(type, name, value = '', placeholder = '', readonly = false, pattern = '') {
+            const input = document.createElement('input');
+            input.type = type;
+            input.name = name;
+            input.value = value;
+            input.placeholder = placeholder;
+            input.readOnly = readonly;
+            if (pattern) input.pattern = pattern;
+            return input;
+        }
+
+        function createDatalistField(name, options, value = '', placeholder = '') {
+            const input = document.createElement('input');
+            input.setAttribute('list', name);
+            input.name = name;
+            input.value = value;
+            input.placeholder = placeholder;
+
+            const datalist = document.createElement('datalist');
+            datalist.id = name;
+
+            options.forEach(optionValue => {
+                const option = document.createElement('option');
+                option.value = optionValue;
+                datalist.appendChild(option);
+            });
+
+            const wrapper = document.createElement('div');
+            wrapper.appendChild(input);
+            wrapper.appendChild(datalist);
+
+            return wrapper;
+        }
+
+        function createFormGroup(labelText, inputElement) {
+            const formGroup = document.createElement('div');
+            formGroup.classList.add('form-group');
+
+            const label = document.createElement('label');
+            label.textContent = labelText;
+            formGroup.appendChild(label);
+
+            formGroup.appendChild(inputElement);
+
+            return formGroup;
+        }
+
+        function populateUserForm(user) {
+            const form = document.getElementById('userForm');
+            form.innerHTML = '';
+
+            fields.forEach(field => {
+                let inputElement;
+                if (field.type === 'datalist') {
+                    inputElement = createDatalistField(field.key, field.options, user[field.key], field.placeholder);
+                } else {
+                    inputElement = createInputField(field.type, field.key, user[field.key], field.key, field.readonly, field.pattern);
+                }
+                form.appendChild(createFormGroup(field.key, inputElement));
+            });
+        }
+
+        async function updateUser() {
+            const form = document.getElementById('userForm');
+            const formData = new FormData(form);
+
+            const updatedData = {};
+            formData.forEach((value, key) => {
+                updatedData[key] = value;
+            });
+
+            try {
+                await firebase.database().ref(`/Jemaat/${currentUserKey}`).update(updatedData);
+                alert('Data updated successfully');
+            } catch (error) {
+                console.error('Error updating data:', error);
+            }
+        }
+
+        function logout() {
+            currentUserKey = null;
+            document.getElementById('loginContainer').classList.remove('hidden');
+            document.getElementById('userContainer').classList.add('hidden');
+            document.getElementById('userForm').reset();
+            document.getElementById('loginMessage').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

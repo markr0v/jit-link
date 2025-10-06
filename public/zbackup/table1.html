@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markro's Data Table</title>
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        cursor: pointer;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+</style>
+</head>
+<body>
+
+<table id="dataTable">
+    <thead>
+        <tr>
+            <th>NIA <input type="text" id="filterNIA" onkeyup="filterTable()"></th>
+            <th>Nama Lengkap <input type="text" id="filterNama" onkeyup="filterTable()"></th>
+            <th>Tempat Lahir <input type="text" id="filterTempat" onkeyup="filterTable()"></th>
+            <th>Tanggal Lahir <input type="text" id="filterTanggal" onkeyup="filterTable()"></th>
+            <th>Jenis Kelamin <input type="text" id="filterJenis" onkeyup="filterTable()"></th>
+            <th>Pekerjaan <input type="text" id="filterPekerjaan" onkeyup="filterTable()"></th>
+            <th>Status Dalam Keluarga <input type="text" id="filterStatus" onkeyup="filterTable()"></th>
+            <th>Nama Ayah <input type="text" id="filterAyah" onkeyup="filterTable()"></th>
+            <th>Nama Ibu <input type="text" id="filterIbu" onkeyup="filterTable()"></th>
+            <th>Nomor Telepon <input type="text" id="filterTelepon" onkeyup="filterTable()"></th>
+            <th>Status Dalam Gereja <input type="text" id="filterGereja" onkeyup="filterTable()"></th>
+            <th>Tanggal Sidi <input type="text" id="filterSidi" onkeyup="filterTable()"></th>
+            <th>PW <input type="text" id="filterPW" onkeyup="filterTable()"></th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+  // Replace with your Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyDviX438xHr7JcLoq5iVSdXUzLTCXGEmg0",
+    authDomain: "gki-palsigunung-db.firebaseapp.com",
+    databaseURL: "https://gki-palsigunung-db-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "gki-palsigunung-db",
+    storageBucket: "gki-palsigunung-db.appspot.com",
+    messagingSenderId: "949868616027",
+    appId: "1:949868616027:web:5b0060b046eb634054a27e",
+    measurementId: "G-QMXNRCF22X"
+  };
+
+  // Initialize Firebase
+  const app = firebase.initializeApp(firebaseConfig);
+  const database = app.database();
+
+  let allData = [];
+
+  // Function to load data from Firebase
+  function loadData() {
+    database.ref("Jemaat").once("value", function(snapshot) {
+      const tableBody = document.getElementById("tableBody");
+      tableBody.innerHTML = "";
+      snapshot.forEach(function(childSnapshot) {
+        const data = childSnapshot.val();
+        allData.push(data);
+        const tableRow = document.createElement("tr");
+        tableRow.innerHTML = `
+          <td id="NIA_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'NIA', '${data.NIA}')">${data.NIA}</td>
+          <td id="Nama_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Nama', '${data['Nama Lengkap']}')">${data['Nama Lengkap']}</td>
+          <td id="Tempat_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Tempat', '${data['Tempat Lahir']}')">${data['Tempat Lahir']}</td>
+          <td id="Tanggal_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Tanggal', '${data['Tanggal Lahir']}')">${data['Tanggal Lahir']}</td>
+          <td id="Jenis_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Jenis', '${data['Jenis Kelamin']}')">${data['Jenis Kelamin']}</td>
+          <td id="Pekerjaan_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Pekerjaan', '${data['Pekerjaan']}')">${data['Pekerjaan']}</td>
+          <td id="Status_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Status', '${data['Status Dalam Keluarga']}')">${data['Status Dalam Keluarga']}</td>
+          <td id="Ayah_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Ayah', '${data['Nama Ayah']}')">${data['Nama Ayah']}</td>
+          <td id="Ibu_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Ibu', '${data['Nama Ibu']}')">${data['Nama Ibu']}</td>
+          <td id="Telepon_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Telepon', '${data['Nomor Telepon']}')">${data['Nomor Telepon']}</td>
+          <td id="Gereja_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Gereja', '${data['Status Dalam Gereja']}')">${data['Status Dalam Gereja']}</td>
+          <td id="Sidi_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'Sidi', '${data['Tanggal Sidi']}')">${data['Tanggal Sidi']}</td>
+          <td id="PW_${childSnapshot.key}" onclick="editData('${childSnapshot.key}', 'PW', '${data.PW}')">${data.PW}</td>
+        `;
+        tableBody.appendChild(tableRow);
+      });
+    });
+  }
+
+  // Function to filter data in the table
+  function filterTable() {
+    const filterNIA = document.getElementById("filterNIA").value.toUpperCase();
+    const filterNama = document.getElementById("filterNama").value.toUpperCase();
+    const filterTempat = document.getElementById("filterTempat").value.toUpperCase();
+    const filterTanggal = document.getElementById("filterTanggal").value.toUpperCase();
+    const filterJenis = document.getElementById("filterJenis").value.toUpperCase();
+    const filterPekerjaan = document.getElementById("filterPekerjaan").value.toUpperCase();
+    const filterStatus = document.getElementById("filterStatus").value.toUpperCase();
+    const filterAyah = document.getElementById("filterAyah").value.toUpperCase();
+    const filterIbu = document.getElementById("filterIbu").value.toUpperCase();
+    const filterTelepon = document.getElementById("filterTelepon").value.toUpperCase();
+    const filterGereja = document.getElementById("filterGereja").value.toUpperCase();
+    const filterSidi = document.getElementById("filterSidi").value.toUpperCase();
+    const filterPW = document.getElementById("filterPW").value.toUpperCase();
+
+    const filteredData = allData.filter(item => {
+      return (
+        item.NIA.toUpperCase().includes(filterNIA) &&
+        item['Nama Lengkap'].toUpperCase().includes(filterNama) &&
+        item['Tempat Lahir'].toUpperCase().includes(filterTempat) &&
+        item['Tanggal Lahir'].toUpperCase().includes(filterTanggal) &&
+        item['Jenis Kelamin'].toUpperCase().includes(filterJenis) &&
+        item['Pekerjaan'].toUpperCase().includes(filterPekerjaan) &&
+        item['Status Dalam Keluarga'].toUpperCase().includes(filterStatus) &&
+        item['Nama Ayah'].toUpperCase().includes(filterAyah) &&
+        item['Nama Ibu'].toUpperCase().includes(filterIbu) &&
+        item['Nomor Telepon'].toUpperCase().includes(filterTelepon) &&
+        item['Status Dalam Gereja'].toUpperCase().includes(filterGereja) &&
+        item['Tanggal Sidi'].toUpperCase().includes(filterSidi) &&
+        item.PW.toUpperCase().includes(filterPW)
+      );
+    });
+
+    const tableBody = document.getElementById("tableBody");
+    tableBody.innerHTML = "";
+    filteredData.forEach(data => {
+      const tableRow = document.createElement("tr");
+      tableRow.innerHTML = `
+        <td>${data.NIA}</td>
+        <td>${data['Nama Lengkap']}</td>
+        <td>${data['Tempat Lahir']}</td>
+        <td>${data['Tanggal Lahir']}</td>
+        <td>${data['Jenis Kelamin']}</td>
+        <td>${data['Pekerjaan']}</td>
+        <td>${data['Status Dalam Keluarga']}</td>
+        <td>${data['Nama Ayah']}</td>
+        <td>${data['Nama Ibu']}</td>
+        <td>${data['Nomor Telepon']}</td>
+        <td>${data['Status Dalam Gereja']}</td>
+        <td>${data['Tanggal Sidi']}</td>
+        <td>${data.PW}</td>
+      `;
+      tableBody.appendChild(tableRow);
+    });
+  }
+
+  // Function to edit data
+  function editData(key, field, currentValue) {
+    const newValue = prompt(`Enter new value for ${field}`, currentValue);
+    if (newValue !== null && newValue !== currentValue) {
+      database.ref(`Jemaat/${key}/${field}`).set(newValue);
+      loadData(); // Reload data to reflect changes
+    }
+  }
+
+  // Initial data loading
+  loadData();
+</script>
+
+</body>
+</html>
