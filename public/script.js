@@ -293,8 +293,8 @@ function copyAccountNumber() {
   
   navigator.clipboard.writeText(accountNumber)
     .then(function() {
-      alert('Nomor Rekening Berhasil di Salin');
       document.getElementById('persembahan-dialog-overlay').style.display = 'none';
+      document.getElementById('salin-success-dialog-overlay').style.display = 'block';
     })
     .catch(function(error) {
       console.error('Failed to copy account number! ', error);
@@ -305,8 +305,8 @@ function copyAccountNumber() {
       textArea.select();
       try {
         document.execCommand('copy');
-        alert('Nomor Rekening Berhasil di Salin');
         document.getElementById('persembahan-dialog-overlay').style.display = 'none';
+        document.getElementById('salin-success-dialog-overlay').style.display = 'block';
       } catch (fallbackError) {
         console.error('Fallback copy failed! ', fallbackError);
         alert('Failed to copy account number. Please try again.');
@@ -356,6 +356,14 @@ document.addEventListener('DOMContentLoaded', function() {
     salinNorekDialog.addEventListener('click', function(e) {
       e.preventDefault();
       copyAccountNumber();
+    });
+  }
+
+  const okSalinDialog = document.getElementById('ok-salin-dialog');
+  if (okSalinDialog) {
+    okSalinDialog.addEventListener('click', function() {
+      document.getElementById('salin-success-dialog-overlay').style.display = 'none';
+      document.getElementById('persembahan-dialog-overlay').style.display = 'block';
     });
   }
 });
