@@ -1,3 +1,27 @@
+function copyTextToClipboard(text) {
+  if (!navigator.clipboard) {
+    // Fallback for older browsers
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.position = "fixed";  // Avoid scrolling to bottom
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+      document.execCommand('copy');
+    } catch (err) {
+      console.error('Fallback: Oops, unable to copy', err);
+    }
+    document.body.removeChild(textArea);
+    return;
+  }
+  navigator.clipboard.writeText(text).then(function() {
+    // console.log('Async: Copying to clipboard was successful!');
+  }, function(err) {
+    console.error('Async: Could not copy text: ', err);
+  });
+}
+
 var uri = window.location.toString();
 if (uri.indexOf("?m=1", "?m=1") > 0) {
   var clean_uri = uri.substring(0, uri.indexOf("?m=1"));
@@ -33,82 +57,6 @@ if (playIcon && pauseIcon && audio) {
     }
   }, 1000);
 }
-
-// Typing animation
-document.addEventListener('DOMContentLoaded', function() {
-  const texts = [
-    "Hardware & Software Development\u00a0",
-    "UI/UX Research & Product Design\u00a0",
-    "Motion Graphic Animation\u00a0",
-    "Internet of Things & Automation\u00a0",
-    "AI & Machine Learning\u00a0",
-    "Data Analytics & Engineering\u00a0"
-  ];
-  
-  const typingDemo = document.getElementById('typing-demo');
-  
-  if (typingDemo) {
-    let index = 0;
-    let textIndex = 0;
-
-    function typeText() {
-      const currentText = texts[textIndex];
-      if (index < currentText.length) {
-        typingDemo.textContent += currentText.charAt(index);
-        index++;
-        setTimeout(typeText, 100);
-      } else {
-        setTimeout(eraseText, 1000);
-      }
-    }
-
-    function eraseText() {
-      if (index > 0) {
-        typingDemo.textContent = typingDemo.textContent.slice(0, -1);
-        index--;
-        setTimeout(eraseText, 50);
-      } else {
-        textIndex = (textIndex + 1) % texts.length;
-        setTimeout(typeText, 500);
-      }
-    }
-    
-    typeText();
-  }
-});
-
-// Wallet copy functionality
-document.addEventListener('DOMContentLoaded', function() {
-  const copyWalletBtc = document.getElementById("copy-wallet-btc");
-  if (copyWalletBtc) {
-    copyWalletBtc.addEventListener("click", function(event) {
-      event.preventDefault();
-      var textToCopy = "14wNaNheTyVGSG4rbyxtjoXQ6PtR5HFfn6";
-      navigator.clipboard.writeText(textToCopy)
-        .then(function() {
-          alert("Bitcoin Wallet Address Copied: " + textToCopy);
-        })
-        .catch(function(error) {
-          console.error("Failed to copy Wallet Address! ", error);
-        });
-    });
-  }
-
-  const copyWalletEth = document.getElementById("copy-wallet-eth");
-  if (copyWalletEth) {
-    copyWalletEth.addEventListener("click", function(event) {
-      event.preventDefault();
-      var textToCopy = "0x6e1f59e9265a17956d3b4da36aae82eb730d290c";
-      navigator.clipboard.writeText(textToCopy)
-        .then(function() {
-          alert("Ethereum Wallet Address Copied: " + textToCopy);
-        })
-        .catch(function(error) {
-          console.error("Failed to copy Wallet Address! ", error);
-        });
-    });
-  }
-});
 
 // Canvas animation
 let w, h;
@@ -243,31 +191,6 @@ if (canvasBody && drawArea) {
   });
 }
 
-// Dark mode functionality
-document.addEventListener('DOMContentLoaded', function() {
-  const chk = document.getElementById('chk');
-  const ball = document.querySelector('.ball');
-  
-  if (chk && ball) {
-    if (localStorage.getItem('theme') === 'dark') {
-      document.body.classList.add('dark');
-      ball.classList.add('moveBall');
-    }
-    
-    chk.addEventListener('click', () => {
-      let theme = localStorage.getItem('theme');
-      console.log(theme);
-      if (theme === 'dark') {
-        changeThemeToLight();
-        ball.style.transform = 'translateX(0)';
-      } else {
-        changeThemeToDark();
-        ball.style.transform = 'translateX(22px)';
-      }
-    });
-  }
-});
-
 function changeThemeToDark() {
   document.body.classList.add('dark');
   localStorage.setItem('theme', 'dark');
@@ -315,8 +238,103 @@ function copyAccountNumber() {
     });
 }
 
-// Pendidikan button functionality
 document.addEventListener('DOMContentLoaded', function() {
+  // Typing animation
+  const texts = [
+    "Hardware & Software Development ",
+    "UI/UX Research & Product Design ",
+    "Motion Graphic Animation ",
+    "Internet of Things & Automation ",
+    "AI & Machine Learning ",
+    "Data Analytics & Engineering "
+  ];
+  
+  const typingDemo = document.getElementById('typing-demo');
+  
+  if (typingDemo) {
+    let index = 0;
+    let textIndex = 0;
+
+    function typeText() {
+      const currentText = texts[textIndex];
+      if (index < currentText.length) {
+        typingDemo.textContent += currentText.charAt(index);
+        index++;
+        setTimeout(typeText, 100);
+      } else {
+        setTimeout(eraseText, 1000);
+      }
+    }
+
+    function eraseText() {
+      if (index > 0) {
+        typingDemo.textContent = typingDemo.textContent.slice(0, -1);
+        index--;
+        setTimeout(eraseText, 50);
+      } else {
+        textIndex = (textIndex + 1) % texts.length;
+        setTimeout(typeText, 500);
+      }
+    }
+    
+    typeText();
+  }
+
+  // Wallet copy functionality
+  const copyWalletBtc = document.getElementById("copy-wallet-btc");
+  if (copyWalletBtc) {
+    copyWalletBtc.addEventListener("click", function(event) {
+      event.preventDefault();
+      var textToCopy = "14wNaNheTyVGSG4rbyxtjoXQ6PtR5HFfn6";
+      navigator.clipboard.writeText(textToCopy)
+        .then(function() {
+          alert("Bitcoin Wallet Address Copied: " + textToCopy);
+        })
+        .catch(function(error) {
+          console.error("Failed to copy Wallet Address! ", error);
+        });
+    });
+  }
+
+  const copyWalletEth = document.getElementById("copy-wallet-eth");
+  if (copyWalletEth) {
+    copyWalletEth.addEventListener("click", function(event) {
+      event.preventDefault();
+      var textToCopy = "0x6e1f59e9265a17956d3b4da36aae82eb730d290c";
+      navigator.clipboard.writeText(textToCopy)
+        .then(function() {
+          alert("Ethereum Wallet Address Copied: " + textToCopy);
+        })
+        .catch(function(error) {
+          console.error("Failed to copy Wallet Address! ", error);
+        });
+    });
+  }
+
+  // Dark mode functionality
+  const chk = document.getElementById('chk');
+  const ball = document.querySelector('.ball');
+  
+  if (chk && ball) {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      ball.classList.add('moveBall');
+    }
+    
+    chk.addEventListener('click', () => {
+      let theme = localStorage.getItem('theme');
+      console.log(theme);
+      if (theme === 'dark') {
+        changeThemeToLight();
+        ball.style.transform = 'translateX(0)';
+      } else {
+        changeThemeToDark();
+        ball.style.transform = 'translateX(22px)';
+      }
+    });
+  }
+
+  // Pendidikan button functionality
   const pendidikanButton = document.getElementById('pendidikan-button');
   if (pendidikanButton) {
     pendidikanButton.addEventListener('click', function(e) {
@@ -325,10 +343,8 @@ document.addEventListener('DOMContentLoaded', function() {
       document.body.classList.add('dialog-open');
     });
   }
-});
 
-// Persembahan button functionality
-document.addEventListener('DOMContentLoaded', function() {
+  // Persembahan button functionality
   const persembahanButton = document.getElementById('persembahan-button');
   const persembahanDialogOverlay = document.getElementById('persembahan-dialog-overlay');
   const persembahanOptions = document.getElementById('persembahan-options');
@@ -396,7 +412,7 @@ document.addEventListener('DOMContentLoaded', function() {
       document.body.classList.add('dialog-open');
     });
   }
-});
+
   const sejarahButton = document.getElementById('sejarah-button');
   if (sejarahButton) {
     sejarahButton.addEventListener('click', function(e) {
@@ -448,14 +464,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  const salinNorekDialog = document.getElementById('salin-norek-dialog');
-  if (salinNorekDialog) {
-    salinNorekDialog.addEventListener('click', function(e) {
-      e.preventDefault();
-      copyAccountNumber();
-    });
-  }
-
   const okSalinDialog = document.getElementById('ok-salin-dialog');
   if (okSalinDialog) {
     okSalinDialog.addEventListener('click', function() {
@@ -463,23 +471,8 @@ document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('persembahan-dialog-overlay').style.display = 'block';
     });
   }
-});
 
-
-
-// Parallax and animation control
-let scrollTimeout;
-window.addEventListener('scroll', () => {
-  document.body.classList.add('scrolling');
-  clearTimeout(scrollTimeout);
-  scrollTimeout = setTimeout(() => {
-    document.body.classList.remove('scrolling');
-  }, 250);
-  document.body.style.setProperty('--scrollY', `${window.scrollY}px`);
-});
-
-// Device-specific email link functionality
-document.addEventListener('DOMContentLoaded', function() {
+  // Device-specific email link functionality
   const emailButton = document.getElementById('email-button');
   if (emailButton) {
     // Check if the device is mobile or tablet
@@ -493,11 +486,8 @@ document.addEventListener('DOMContentLoaded', function() {
       emailButton.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=jit@gkipal.id';
     }
   }
-});
 
-// Handle br tag replacement for desktop vs mobile views
-document.addEventListener('DOMContentLoaded', function() {
-  // More specific selector to target the exact element with the text "Pelayanan di GKI Palsigunung"
+  // Handle br tag replacement for desktop vs mobile views
   const allProfileAboutElements = document.querySelectorAll('.profile-about');
   let profileAboutElement = null;
   
@@ -533,4 +523,15 @@ document.addEventListener('DOMContentLoaded', function() {
       setTimeout(handleBrTag, 100); // Small delay to ensure resize is complete
     });
   }
+});
+
+// Parallax and animation control
+let scrollTimeout;
+window.addEventListener('scroll', () => {
+  document.body.classList.add('scrolling');
+  clearTimeout(scrollTimeout);
+  scrollTimeout = setTimeout(() => {
+    document.body.classList.remove('scrolling');
+  }, 250);
+  document.body.style.setProperty('--scrollY', `${window.scrollY}px`);
 });
