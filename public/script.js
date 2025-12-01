@@ -322,6 +322,7 @@ document.addEventListener('DOMContentLoaded', function() {
     pendidikanButton.addEventListener('click', function(e) {
       e.preventDefault();
       document.getElementById('pendidikan-dialog-overlay').style.display = 'block';
+      document.body.classList.add('dialog-open');
     });
   }
 });
@@ -329,10 +330,96 @@ document.addEventListener('DOMContentLoaded', function() {
 // Persembahan button functionality
 document.addEventListener('DOMContentLoaded', function() {
   const persembahanButton = document.getElementById('persembahan-button');
+  const persembahanDialogOverlay = document.getElementById('persembahan-dialog-overlay');
+  const persembahanOptions = document.getElementById('persembahan-options');
+  const norekDetails = document.getElementById('norek-details');
+  const qrisDetails = document.getElementById('qris-details');
+  const showNorekButton = document.getElementById('show-norek-button');
+  const showQrisButton = document.getElementById('show-qris-button');
+  const backFromNorek = document.getElementById('back-from-norek');
+  const backFromQris = document.getElementById('back-from-qris');
+  const closePersembahanDialogInitial = document.getElementById('close-persembahan-dialog-initial');
+
   if (persembahanButton) {
     persembahanButton.addEventListener('click', function(e) {
       e.preventDefault();
-      document.getElementById('persembahan-dialog-overlay').style.display = 'block';
+      persembahanDialogOverlay.style.display = 'block';
+      document.body.classList.add('dialog-open');
+      persembahanOptions.style.display = 'block'; // Show options initially
+      norekDetails.style.display = 'none';
+      qrisDetails.style.display = 'none';
+    });
+  }
+
+  if (showNorekButton) {
+    showNorekButton.addEventListener('click', function() {
+      persembahanOptions.style.display = 'none';
+      norekDetails.style.display = 'block';
+    });
+  }
+
+  if (showQrisButton) {
+    showQrisButton.addEventListener('click', function() {
+      persembahanOptions.style.display = 'none';
+      qrisDetails.style.display = 'block';
+    });
+  }
+
+  if (backFromNorek) {
+    backFromNorek.addEventListener('click', function() {
+      norekDetails.style.display = 'none';
+      persembahanOptions.style.display = 'block';
+    });
+  }
+
+  if (backFromQris) {
+    backFromQris.addEventListener('click', function() {
+      qrisDetails.style.display = 'none';
+      persembahanOptions.style.display = 'block';
+    });
+  }
+
+  if (closePersembahanDialogInitial) {
+    closePersembahanDialogInitial.addEventListener('click', function() {
+      persembahanDialogOverlay.style.display = 'none';
+      document.body.classList.remove('dialog-open');
+    });
+  }
+  
+  // Handle the 'Salin Nomor Rekening' button inside norek-details
+  const salinNorekDialog = document.getElementById('salin-norek-dialog');
+  if (salinNorekDialog) {
+    salinNorekDialog.addEventListener('click', function() {
+      const norekText = "1660650110"; // BCA account number
+      copyTextToClipboard(norekText);
+      document.getElementById('salin-success-dialog-overlay').style.display = 'block';
+      document.body.classList.add('dialog-open');
+    });
+  }
+});
+  const sejarahButton = document.getElementById('sejarah-button');
+  if (sejarahButton) {
+    sejarahButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('sejarah-dialog-overlay').style.display = 'block';
+      document.body.classList.add('dialog-open');
+      
+      // Calculate and set timeline line height after a brief delay to ensure content is rendered
+      setTimeout(function() {
+        const timelineLine = document.querySelector('#sejarah-dialog-box .timeline-line');
+        const timelineContainer = document.querySelector('#sejarah-dialog-box .timeline');
+        if (timelineLine && timelineContainer) {
+          // Calculate total height of all timeline containers
+          const containers = document.querySelectorAll('#sejarah-dialog-box .timeline-container');
+          let totalHeight = 0;
+          containers.forEach(container => {
+            totalHeight += container.offsetHeight + 30; // Add margin
+          });
+          
+          // Set the timeline line height to match content height
+          timelineLine.style.height = totalHeight + 'px';
+        }
+      }, 100);
     });
   }
   
@@ -341,6 +428,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (closePendidikanDialog) {
     closePendidikanDialog.addEventListener('click', function() {
       document.getElementById('pendidikan-dialog-overlay').style.display = 'none';
+      document.body.classList.remove('dialog-open');
     });
   }
   
@@ -348,6 +436,15 @@ document.addEventListener('DOMContentLoaded', function() {
   if (closePersembahanDialog) {
     closePersembahanDialog.addEventListener('click', function() {
       document.getElementById('persembahan-dialog-overlay').style.display = 'none';
+      document.body.classList.remove('dialog-open');
+    });
+  }
+  
+  const closeSejarahDialog = document.getElementById('close-sejarah-dialog');
+  if (closeSejarahDialog) {
+    closeSejarahDialog.addEventListener('click', function() {
+      document.getElementById('sejarah-dialog-overlay').style.display = 'none';
+      document.body.classList.remove('dialog-open');
     });
   }
   
