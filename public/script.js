@@ -207,7 +207,7 @@ window.addEventListener('load', function() {
 
 // Dialog functionality
 function openDialog(dialogId) {
-  document.getElementById(dialogId).style.display = 'block';
+  document.getElementById(dialogId).classList.add('dialog-open');
 }
 
 // Copy account number functionality
@@ -216,8 +216,8 @@ function copyAccountNumber() {
   
   navigator.clipboard.writeText(accountNumber)
     .then(function() {
-      document.getElementById('persembahan-dialog-overlay').style.display = 'none';
-      document.getElementById('salin-success-dialog-overlay').style.display = 'block';
+      document.getElementById('persembahan-dialog-overlay').classList.remove('dialog-open');
+      document.getElementById('salin-success-dialog-overlay').classList.add('dialog-open');
     })
     .catch(function(error) {
       console.error('Failed to copy account number! ', error);
@@ -228,8 +228,8 @@ function copyAccountNumber() {
       textArea.select();
       try {
         document.execCommand('copy');
-        document.getElementById('persembahan-dialog-overlay').style.display = 'none';
-        document.getElementById('salin-success-dialog-overlay').style.display = 'block';
+        document.getElementById('persembahan-dialog-overlay').classList.remove('dialog-open');
+        document.getElementById('salin-success-dialog-overlay').classList.add('dialog-open');
       } catch (fallbackError) {
         console.error('Fallback copy failed! ', fallbackError);
         alert('Failed to copy account number. Please try again.');
@@ -339,7 +339,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (pendidikanButton) {
     pendidikanButton.addEventListener('click', function(e) {
       e.preventDefault();
-      document.getElementById('pendidikan-dialog-overlay').style.display = 'block';
+      document.getElementById('pendidikan-dialog-overlay').classList.add('dialog-open');
       document.body.classList.add('dialog-open');
     });
   }
@@ -359,45 +359,45 @@ document.addEventListener('DOMContentLoaded', function() {
   if (persembahanButton) {
     persembahanButton.addEventListener('click', function(e) {
       e.preventDefault();
-      persembahanDialogOverlay.style.display = 'block';
+      persembahanDialogOverlay.classList.add('dialog-open');
       document.body.classList.add('dialog-open');
-      persembahanOptions.style.display = 'block'; // Show options initially
-      norekDetails.style.display = 'none';
-      qrisDetails.style.display = 'none';
+      persembahanOptions.classList.add('dialog-open'); // Show options initially
+      norekDetails.classList.remove('dialog-open');
+      qrisDetails.classList.remove('dialog-open');
     });
   }
 
   if (showNorekButton) {
     showNorekButton.addEventListener('click', function() {
-      persembahanOptions.style.display = 'none';
-      norekDetails.style.display = 'block';
+      persembahanOptions.classList.remove('dialog-open');
+      norekDetails.classList.add('dialog-open');
     });
   }
 
   if (showQrisButton) {
     showQrisButton.addEventListener('click', function() {
-      persembahanOptions.style.display = 'none';
-      qrisDetails.style.display = 'block';
+      persembahanOptions.classList.remove('dialog-open');
+      qrisDetails.classList.add('dialog-open');
     });
   }
 
   if (backFromNorek) {
     backFromNorek.addEventListener('click', function() {
-      norekDetails.style.display = 'none';
-      persembahanOptions.style.display = 'block';
+      norekDetails.classList.remove('dialog-open');
+      persembahanOptions.classList.add('dialog-open');
     });
   }
 
   if (backFromQris) {
     backFromQris.addEventListener('click', function() {
-      qrisDetails.style.display = 'none';
-      persembahanOptions.style.display = 'block';
+      qrisDetails.classList.remove('dialog-open');
+      persembahanOptions.classList.add('dialog-open');
     });
   }
 
   if (closePersembahanDialogInitial) {
     closePersembahanDialogInitial.addEventListener('click', function() {
-      persembahanDialogOverlay.style.display = 'none';
+      persembahanDialogOverlay.classList.remove('dialog-open');
       document.body.classList.remove('dialog-open');
     });
   }
@@ -408,7 +408,7 @@ document.addEventListener('DOMContentLoaded', function() {
     salinNorekDialog.addEventListener('click', function() {
       const norekText = "1660650110"; // BCA account number
       copyTextToClipboard(norekText);
-      document.getElementById('salin-success-dialog-overlay').style.display = 'block';
+      document.getElementById('salin-success-dialog-overlay').classList.add('dialog-open');
       document.body.classList.add('dialog-open');
     });
   }
@@ -431,25 +431,8 @@ document.addEventListener('DOMContentLoaded', function() {
   if (sejarahButton) {
     sejarahButton.addEventListener('click', function(e) {
       e.preventDefault();
-      document.getElementById('sejarah-dialog-overlay').style.display = 'block';
+      document.getElementById('sejarah-dialog-overlay').classList.add('dialog-open');
       document.body.classList.add('dialog-open');
-      
-      // Calculate and set timeline line height after a brief delay to ensure content is rendered
-      setTimeout(function() {
-        const timelineLine = document.querySelector('#sejarah-dialog-box .timeline-line');
-        const timelineContainer = document.querySelector('#sejarah-dialog-box .timeline');
-        if (timelineLine && timelineContainer) {
-          // Calculate total height of all timeline containers
-          const containers = document.querySelectorAll('#sejarah-dialog-box .timeline-container');
-          let totalHeight = 0;
-          containers.forEach(container => {
-            totalHeight += container.offsetHeight + 30; // Add margin
-          });
-          
-          // Set the timeline line height to match content height
-          timelineLine.style.height = totalHeight + 'px';
-        }
-      }, 100);
     });
   }
   
@@ -457,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const closePendidikanDialog = document.getElementById('close-pendidikan-dialog');
   if (closePendidikanDialog) {
     closePendidikanDialog.addEventListener('click', function() {
-      document.getElementById('pendidikan-dialog-overlay').style.display = 'none';
+      document.getElementById('pendidikan-dialog-overlay').classList.remove('dialog-open');
       document.body.classList.remove('dialog-open');
     });
   }
@@ -465,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const closePersembahanDialog = document.getElementById('close-persembahan-dialog');
   if (closePersembahanDialog) {
     closePersembahanDialog.addEventListener('click', function() {
-      document.getElementById('persembahan-dialog-overlay').style.display = 'none';
+      document.getElementById('persembahan-dialog-overlay').classList.remove('dialog-open');
       document.body.classList.remove('dialog-open');
     });
   }
@@ -473,7 +456,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const closeSejarahDialog = document.getElementById('close-sejarah-dialog');
   if (closeSejarahDialog) {
     closeSejarahDialog.addEventListener('click', function() {
-      document.getElementById('sejarah-dialog-overlay').style.display = 'none';
+      document.getElementById('sejarah-dialog-overlay').classList.remove('dialog-open');
       document.body.classList.remove('dialog-open');
     });
   }
@@ -481,8 +464,8 @@ document.addEventListener('DOMContentLoaded', function() {
   const okSalinDialog = document.getElementById('ok-salin-dialog');
   if (okSalinDialog) {
     okSalinDialog.addEventListener('click', function() {
-      document.getElementById('salin-success-dialog-overlay').style.display = 'none';
-      document.getElementById('persembahan-dialog-overlay').style.display = 'block';
+      document.getElementById('salin-success-dialog-overlay').classList.remove('dialog-open');
+      document.getElementById('persembahan-dialog-overlay').classList.add('dialog-open');
     });
   }
 
