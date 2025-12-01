@@ -1,0 +1,328 @@
+/* --- DIALOG STYLES --- */
+body.dialog-open {
+  overflow: hidden;
+}
+
+.dialog-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.33);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 1000;
+  pointer-events: all;
+  overflow-y: auto;
+}
+
+.dialog-overlay.dialog-open {
+  display: block;
+}
+
+.dialog-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.1); /* Slightly transparent background for the dialog box itself */
+  padding: 0;
+  border-radius: 15px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  width: 680px;
+  max-width: 95%;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+/* Specific styles for Pendidikan dialog */
+#pendidikan-dialog-box .sejarah-header {
+  position: sticky;
+  top: 0;
+  background-color: inherit; /* Inherit background from dialog-box */
+  z-index: 10;
+  padding: 15px 20px; /* Add padding matching original dialog */
+  flex-shrink: 0; /* Prevent header from shrinking */
+  display: flex; /* Added for vertical centering */
+  align-items: center; /* Added for vertical centering */
+  justify-content: center; /* Added for horizontal centering */
+}
+
+#pendidikan-dialog-box .sejarah-header p {
+  margin-bottom: 0;
+}
+
+#pendidikan-dialog-box .scrollable-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+#pendidikan-dialog-box .scrollable-content div {
+  padding: 0 10px;
+}
+
+#pendidikan-dialog-box .sejarah-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: inherit; /* Inherit background from dialog-box */
+  z-index: 10;
+  padding: 15px 20px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+#pendidikan-dialog-box .sejarah-footer button {
+  margin: 0 auto; /* Center button horizontally */
+  display: block; /* Ensure button takes full width for margin auto to work */
+}
+
+/* Specific styles for Persembahan dialog */
+#persembahan-dialog-box .sejarah-header {
+  position: sticky;
+  top: 0;
+  background-color: inherit; /* Inherit background from dialog-box */
+  z-index: 10;
+  padding: 15px 20px; /* Add padding matching original dialog */
+  flex-shrink: 0; /* Prevent header from shrinking */
+  display: flex; /* Added for vertical centering */
+  align-items: center; /* Added for vertical centering */
+  justify-content: center; /* Added for horizontal centering */
+}
+
+#persembahan-dialog-box .sejarah-header p {
+  margin-bottom: 0;
+}
+
+#persembahan-dialog-box .scrollable-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+#persembahan-dialog-box .scrollable-content div {
+  padding: 0 10px;
+}
+
+#persembahan-dialog-box .sejarah-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: inherit; /* Inherit background from dialog-box */
+  z-index: 10;
+  padding: 15px 20px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+#persembahan-dialog-box .sejarah-footer button {
+  margin: 0 auto; /* Center button horizontally */
+  display: block; /* Ensure button takes full width for margin auto to work */
+}
+
+/* Specific styles for Persembahan options */
+#persembahan-options,
+#norek-details,
+#qris-details {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+#persembahan-options button,
+#norek-details button,
+#qris-details button {
+  margin: 10px auto;
+  display: block;
+  width: 80%;
+  max-width: 350px; /* Increased to better match title width */
+  min-width: 250px; /* Ensure minimum width to match title */
+}
+
+/* Specific styles for the options buttons in Pilih Jenis Persembahan Kasih */
+#persembahan-options button {
+  width: 280px; /* Specific width for these buttons */
+  max-width: none;
+}
+
+/* Desktop-specific button widths for all persembahan sections */
+@media (min-width: 769px) {
+  #persembahan-options button {
+    width: 320px; /* Wider buttons for desktop */
+  }
+
+  #norek-details button,
+  #qris-details button {
+    width: 320px; /* Consistent width for all buttons in these sections on desktop */
+    max-width: none;
+  }
+
+  /* Specific adjustment for the back buttons */
+  #norek-details #back-from-norek,
+  #qris-details #back-from-qris {
+    width: 320px;
+  }
+
+  /* Specific adjustment for the copy/download buttons */
+  #norek-details #salin-norek-dialog,
+  #qris-details #unduh-qris-button {
+    width: 320px;
+  }
+
+  /* Specific adjustment for the salin success dialog */
+  #salin-success-dialog-box button {
+    width: 320px;
+  }
+}
+
+#norek-details .scrollable-content,
+#qris-details .scrollable-content {
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+}
+
+#norek-details .sejarah-footer button,
+#qris-details .sejarah-footer button {
+  margin: 3px auto;
+}
+
+/* Reduce spacing above the buttons container */
+#norek-details .sejarah-footer,
+#qris-details .sejarah-footer {
+  padding-top: 0px;
+}
+
+/* Reduce spacing specifically for the buttons */
+#norek-details .sejarah-footer button,
+#qris-details .sejarah-footer button {
+  margin: 5px auto;
+}
+
+/* Add more gap above the Kembali button */
+#norek-details #back-from-norek,
+#qris-details #back-from-qris {
+  margin-top: 11px;
+}
+
+.dialog-box p {
+  color: #FEFFFE;
+  font-family: sans-serif;
+  font-size: 17px;
+}
+
+.dialog-box button {
+  background-color: #ffffff00;
+  color: #ffffff;
+  border: solid #fff 0.5px;
+  border-radius: 15px;
+  padding: 10px 20px;
+  font-family: sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all .2s;
+  width: 90%;
+  font-weight: bold;
+  position: relative;
+  margin: 5px 0;
+}
+
+.dialog-box .button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.dialog-box #persembahan-options,
+.dialog-box #norek-details,
+.dialog-box #qris-details {
+  display: none;
+}
+
+.dialog-box #persembahan-options.active,
+.dialog-box #norek-details.active,
+.dialog-box #qris-details.active {
+  display: block;
+}
+
+
+.dialog-box button:hover {
+  background-color: #ffffff;
+  animation: rgbAura 3s linear infinite;
+}
+
+.dialog-box button:hover .close-text {
+  background: linear-gradient(45deg, #cc0000, #cc00cc, #0000cc, #00cccc, #00cc00, #cccc00, #cc0000);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  animation: rgbSlide 8s linear infinite;
+  font-weight: bold;
+}
+
+/* Specific styling for the salin success dialog */
+#salin-success-dialog-box {
+  padding: 25px; /* Add padding to the dialog box */
+}
+
+#salin-success-dialog-box p {
+  padding: 0 10px 20px 10px; /* Add padding to the text content */
+}
+
+#salin-success-dialog-box button {
+  width: 80%;
+  max-width: 300px;
+  margin: 20px auto; /* Center the button with margin */
+  display: block;
+  padding: 12px 20px; /* Add padding to the button */
+}
+
+/* Specific sticky styles for Riwayat GKIPal dialog */
+#sejarah-dialog-box .sejarah-header {
+  position: sticky;
+  top: 0;
+  background-color: inherit; /* Inherit background from dialog-box */
+  z-index: 10;
+  padding: 10px 20px; /* Add padding matching original dialog */
+  flex-shrink: 0; /* Prevent header from shrinking */
+  display: flex; /* Added for vertical centering */
+  align-items: center; /* Added for vertical centering */
+  justify-content: center; /* Added for horizontal centering */
+}
+
+#sejarah-dialog-box .sejarah-header p {
+  margin-bottom: 0;
+}
+
+#sejarah-dialog-box .scrollable-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 0 20px;
+}
+
+#sejarah-dialog-box .sejarah-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: inherit; /* Inherit background from dialog-box */
+  z-index: 10;
+  padding: 10px 20px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+#sejarah-dialog-box .sejarah-footer button {
+  margin: 0 auto; /* Center button horizontally */
+  display: block; /* Ensure button takes full width for margin auto to work */
+}

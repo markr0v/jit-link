@@ -34,7 +34,7 @@
     integrity='sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2' rel='stylesheet' />
   <!--fontawesome-->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
   <script async='async' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js'></script>
 </head>
 
@@ -132,21 +132,24 @@
   <!-- Dialogs Pendidikan Tinggi-->
   <div id="pendidikan-dialog-overlay" class="dialog-overlay">
     <div id="pendidikan-dialog-box" class="dialog-box">
-
-      <p style="text-align: center; color: #fff; font-size: large;">
-
-        <b style="display: block; margin-bottom: 30px; color: #fff;">Riwayat Pendidikan Tinggi</b>
-      <div
-        style="text-align: left; margin-left: auto; margin-right: auto; width: fit-content; max-width: 100%; color: #fff; font-size: large;">
-        <b>1993</b>: (S.Th) Universitas Kristen Duta Wacana<br><br>
-        <b>2006</b>: (M.Min) Universitas Kristen Duta Wacana<br><br>
-        <b>2025</b>: (Th.D) International Seminary for Distance Education in Theology<br>
-        & Sekolah Tinggi Teologi Dian Harapan
+      <div class="sejarah-header">
+        <p style="text-align: center; color: #fff; font-size: large;">
+          <b style="display: block; margin-top: 10px; margin-bottom: 10px; color: #fff;">Riwayat Pendidikan Tinggi</b>
+        </p>
       </div>
-      <br>
-      </p>
-
-      <button id="close-pendidikan-dialog"><span class="close-text">Kembali</span></button>
+      <div class="scrollable-content">
+        <div
+          style="text-align: left; margin-left: auto; margin-right: auto; width: fit-content; max-width: 100%; color: #fff; font-size: large;">
+          <b>1993</b>: (S.Th) Universitas Kristen Duta Wacana<br><br>
+          <b>2006</b>: (M.Min) Universitas Kristen Duta Wacana<br><br>
+          <b>2025</b>: (Th.D) International Seminary for Distance Education in Theology<br>
+          & Sekolah Tinggi Teologi Dian Harapan
+        </div>
+        <br>
+      </div>
+      <div class="sejarah-footer">
+        <button id="close-pendidikan-dialog"><span class="close-text">Kembali</span></button>
+      </div>
     </div>
   </div>
 
@@ -155,39 +158,57 @@
   <div id="persembahan-dialog-overlay" class="dialog-overlay">
     <div id="persembahan-dialog-box" class="dialog-box">
       <div id="persembahan-options">
-        <p style="text-align: center; color: #fff; font-size: large; margin-bottom: 30px;">
-          <b>Pilih Jenis Persembahan Kasih</b>
-        </p>
-        <button id="show-norek-button"><span class="close-text">Nomor Rekening</span></button>
-        <button id="show-qris-button"><span class="close-text">QRIS</span></button>
-        <button id="close-persembahan-dialog-initial" style="margin-top: 50px;"><span
-            class="close-text">Kembali</span></button>
-      </div>
-
-      <div id="norek-details" style="display: none;">
-        <p style="text-align: center; color: #fff; font-size: large;">
-          <b style="display: block; margin-bottom: 30px; color: #fff;">Nomor Rekening</b>
-        <div
-          style="text-align: center; margin-left: auto; margin-right: auto; width: fit-content; max-width: 100%; color: #fff; font-size: large;">
-          <b>BCA</b> (Bank Central Asia)<br><br>
-          <p style="font-size: small;">A/N : JOHANES IMANUEL TUWAIDAN</p>
-          <b>1660650110</b>
+        <div class="sejarah-header">
+          <p style="text-align: center; color: #fff; font-size: large;">
+            <b style="display: block; color: #fff;">Pilih Jenis Persembahan Kasih</b>
+          </p>
         </div>
-        <br>
-        </p>
-        <button id="salin-norek-dialog"><span class="close-text">Salin Nomor Rekening</span></button>
-        <button id="back-from-norek"><span class="close-text">Kembali</span></button>
+        <div class="scrollable-content">
+          <button id="show-norek-button"><span class="close-text">Nomor Rekening</span></button>
+          <button id="show-qris-button"><span class="close-text">QRIS</span></button>
+        </div>
+        <div class="sejarah-footer">
+          <button id="close-persembahan-dialog-initial" style="margin-top: 10px;"><span
+              class="close-text">Kembali</span></button>
+        </div>
       </div>
 
-      <div id="qris-details" style="display: none;">
-        <p style="text-align: center; color: #fff; font-size: large;">
-          <b style="display: block; margin-bottom: 30px; color: #fff;">Scan QRIS</b>
+      <div id="norek-details" class="hidden">
+        <div class="sejarah-header">
+          <p style="text-align: center; color: #fff; font-size: large;">
+            <b style="display: block; color: #fff;">Nomor Rekening</b>
+          </p>
+        </div>
+        <div class="scrollable-content">
+          <div
+            style="text-align: center; margin-left: auto; margin-right: auto; width: fit-content; max-width: 100%; color: #fff; font-size: large;">
+            <b>BCA</b> (Bank Central Asia)<br><br>
+            <p style="font-size: small;">A/N : JOHANES IMANUEL TUWAIDAN</p>
+            <b>1660650110</b>
+          </div>
+          <br>
+        </div>
+        <div class="sejarah-footer">
+          <button id="salin-norek-dialog"><span class="close-text">Salin Nomor Rekening</span></button>
+          <button id="back-from-norek"><span class="close-text">Kembali</span></button>
+        </div>
+      </div>
+
+      <div id="qris-details" class="hidden">
+        <div class="sejarah-header">
+          <p style="text-align: center; color: #fff; font-size: large;">
+            <b style="display: block; color: #fff;">Scan QRIS</b>
+          </p>
+        </div>
+        <div class="scrollable-content">
           <img src="img/qris.png" alt="QRIS Code"
             style="width: 200px; height: auto; display: block; margin: 0 auto 5px auto;">
-        <p style="font-size: small; margin-top: 5px;">A/N : KONSELING PASTORAL</p>
-        </p>
-        <button id="unduh-qris-button"><span class="close-text">Unduh</span></button>
-        <button id="back-from-qris"><span class="close-text">Kembali</span></button>
+          <p style="font-size: small; margin-top: 5px;">A/N : KONSELING PASTORAL</p>
+        </div>
+        <div class="sejarah-footer">
+          <button id="unduh-qris-button"><span class="close-text">Unduh</span></button>
+          <button id="back-from-qris"><span class="close-text">Kembali</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -196,7 +217,7 @@
   <div id="salin-success-dialog-overlay" class="dialog-overlay">
     <div id="salin-success-dialog-box" class="dialog-box">
       <p style="text-align: center; color: #fff; font-size: large;">
-        <b style="display: block; margin-bottom: 30px; color: #fff;">Nomor Rekening Berhasil di Salin</b>
+        <b style="display: block; color: #fff;">Nomor Rekening Berhasil di Salin</b>
       </p>
       <button id="ok-salin-dialog"><span class="close-text">OK</span></button>
     </div>
@@ -205,161 +226,171 @@
   <!-- Dialogs Sejarah -->
   <div id="sejarah-dialog-overlay" class="dialog-overlay">
     <div id="sejarah-dialog-box" class="dialog-box">
-      <p style="text-align: center; color: #fff; font-size: large;">
-        <b style="display: block; margin-bottom: 30px; color: #fff;">Riwayat GKIPal</b>
+      <div class="sejarah-header">
+        <p style="text-align: center; color: #fff; font-size: large;">
+          <b style="display: block; margin-bottom: 5px; margin-top: 5px; color: #fff;">Riwayat GKIPal</b>
+        </p>
+      </div>
+      <div class="scrollable-content">
+        <div class="timeline">
 
-      <div class="timeline">
+          <div class="timeline-container timeline-left">
+            <div class="timeline-content">
+              <span class="timeline-date">1970</span>
 
-        <div class="timeline-container timeline-left">
-          <div class="timeline-content">
-            <span class="timeline-date">1970</span>
-
-            <p>Pada awalnya. Sekitar Tahun 1970 an, Keluarga W.F.Sijabat bersama Keluarga Agus Rohmani & Keluarga
-              Soemartono Patriabara mengadakan Ibadah Bersama di lokasi dekat PT. Tranka Kabel daerah Palsigunung. Lama
-              kelamaan, beberapa Keluarga dari karyawan-karyawan di sekitar tempat itu makin bertambah untuk ikut dalam
-              Ibadah bersama pada setiap hari Minggunya. Baik itu dari PT. Tranka Kabel, Eveready, maupun Meihwa.
-              Keluarga Soemartono Patriabara saat itu beranggotakan di GKI Gunung Sahari. Sehingga pada tahun 1970 an,
-              persekutuan kecil yang telah dibangun itu didampingi oleh GKI Gunung Sahari. Namun pada Tahun 1971,
-              persekutuan tersebut mulai serius mencari Gereja Pengasuh.</p>
+              <p>Pada awalnya. Sekitar Tahun 1970 an, Keluarga W.F.Sijabat bersama Keluarga Agus Rohmani & Keluarga
+                Soemartono Patriabara mengadakan Ibadah Bersama di lokasi dekat PT. Tranka Kabel daerah Palsigunung. Lama
+                kelamaan, beberapa Keluarga dari karyawan-karyawan di sekitar tempat itu makin bertambah untuk ikut dalam
+                Ibadah bersama pada setiap hari Minggunya. Baik itu dari PT. Tranka Kabel, Eveready, maupun Meihwa.
+                Keluarga Soemartono Patriabara saat itu beranggotakan di GKI Gunung Sahari. Sehingga pada tahun 1970 an,
+                persekutuan kecil yang telah dibangun itu didampingi oleh GKI Gunung Sahari. Namun pada Tahun 1971,
+                persekutuan tersebut mulai serius mencari Gereja Pengasuh.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-right">
-          <div class="timeline-content">
-            <span class="timeline-date">1972</span>
+          <div class="timeline-container timeline-right">
+            <div class="timeline-content">
+              <span class="timeline-date">1972</span>
 
-            <p>persekutuan tersebut resmi menjadi Pos PI GKI Kwitang, dan seiring berjalannya waktu Pos PI tersebut
-              semakin berkembang.</p>
+              <p>persekutuan tersebut resmi menjadi Pos PI GKI Kwitang, dan seiring berjalannya waktu Pos PI tersebut
+                semakin berkembang.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-left">
-          <div class="timeline-content">
-            <span class="timeline-date">1974</span>
+          <div class="timeline-container timeline-left">
+            <div class="timeline-content">
+              <span class="timeline-date">1974</span>
 
-            <p>Pos PI tersebut menjadi Bakal Jemaat dari GKI Kwitang.</p>
+              <p>Pos PI tersebut menjadi Bakal Jemaat dari GKI Kwitang.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-right">
-          <div class="timeline-content">
-            <span class="timeline-date">1979</span>
+          <div class="timeline-container timeline-right">
+            <div class="timeline-content">
+              <span class="timeline-date">1979</span>
 
-            <p>GKI Kwitang Bajem Palsigunung didewasakan / dilembagakan menjadi GKI Palsigunung, yang terletak di
-              pinggir kali sungai Pal, di depan PT. Tranka Kabel.</p>
+              <p>GKI Kwitang Bajem Palsigunung didewasakan / dilembagakan menjadi GKI Palsigunung, yang terletak di
+                pinggir kali sungai Pal, di depan PT. Tranka Kabel.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-left">
-          <div class="timeline-content">
-            <span class="timeline-date">1982</span>
+          <div class="timeline-container timeline-left">
+            <div class="timeline-content">
+              <span class="timeline-date">1982</span>
 
-            <p>Berkat Pertolongan Tuhan, Bapak Soemartono Patriabara diizinkan untuk ditahbiskan sebagai Pendeta Pertama
-              di GKI Palsigunung.</p>
+              <p>Berkat Pertolongan Tuhan, Bapak Soemartono Patriabara diizinkan untuk ditahbiskan sebagai Pendeta Pertama
+                di GKI Palsigunung.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-right">
-          <div class="timeline-content">
-            <span class="timeline-date">1982</span>
+          <div class="timeline-container timeline-right">
+            <div class="timeline-content">
+              <span class="timeline-date">1982</span>
 
-            <p>Tuhan juga izinkan, GKI Palsigunung untuk membeli sebidang Tanah di jl Duta Pelni 12, (yaitu tanah yang
-              sekarang ini digunakan untuk tempat Ibadah)</p>
+              <p>Tuhan juga izinkan, GKI Palsigunung untuk membeli sebidang Tanah di jl Duta Pelni 12, (yaitu tanah yang
+                sekarang ini digunakan untuk tempat Ibadah)</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-left">
-          <div class="timeline-content">
-            <span class="timeline-date">1993</span>
+          <div class="timeline-container timeline-left">
+            <div class="timeline-content">
+              <span class="timeline-date">1993</span>
 
-            <p>Sdr Johanes Imanuel Tuwaidan memulai pelayanannya di jemaat GKI Palsigunung, sampai sekarang.</p>
+              <p>Sdr Johanes Imanuel Tuwaidan memulai pelayanannya di jemaat GKI Palsigunung, sampai sekarang.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-right">
-          <div class="timeline-content">
-            <span class="timeline-date">1994</span>
+          <div class="timeline-container timeline-right">
+            <div class="timeline-content">
+              <span class="timeline-date">1994</span>
 
-            <p>Pdt Sumartono Patriabara memasuki Emeritasi & sdr Johanes Imanuel Tuwaidan, secara resmi diteguhkan
-              pelayanannya sebagai Penatua Khusus di jemaat GKI Palsigunung.</p>
+              <p>Pdt Sumartono Patriabara memasuki Emeritasi & sdr Johanes Imanuel Tuwaidan, secara resmi diteguhkan
+                pelayanannya sebagai Penatua Khusus di jemaat GKI Palsigunung.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-left">
-          <div class="timeline-content">
-            <span class="timeline-date">1995</span>
+          <div class="timeline-container timeline-left">
+            <div class="timeline-content">
+              <span class="timeline-date">1995</span>
 
-            <p>GKI Palsigunung, Tuhan izin kan untuk mendapatkan IMB Gedung Gereja, di jl Duta Pelni 12 ini. Dengan
-              Nomor IMB: 645.7/445/PU/1995.</p>
+              <p>GKI Palsigunung, Tuhan izin kan untuk mendapatkan IMB Gedung Gereja, di jl Duta Pelni 12 ini. Dengan
+                Nomor IMB: 645.7/445/PU/1995.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-right">
-          <div class="timeline-content">
-            <span class="timeline-date">1996</span>
+          <div class="timeline-container timeline-right">
+            <div class="timeline-content">
+              <span class="timeline-date">1996</span>
 
-            <p>17 Oktober, Sdr Johanes Imanuel Tuwaidan, Tuhan izinkan untuk ditahbiskan menjadi Pendeta Kedua di GKI
-              Palsigunung.</p>
+              <p>17 Oktober, Sdr Johanes Imanuel Tuwaidan, Tuhan izinkan untuk ditahbiskan menjadi Pendeta Kedua di GKI
+                Palsigunung.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-left">
-          <div class="timeline-content">
-            <span class="timeline-date">1999</span>
+          <div class="timeline-container timeline-left">
+            <div class="timeline-content">
+              <span class="timeline-date">1999</span>
 
-            <p>Tuhan izinkan, Sdr Boas Pepalem Tarigan memulai pelayanannya di GKI Palsigunung</p>
+              <p>Tuhan izinkan, Sdr Boas Pepalem Tarigan memulai pelayanannya di GKI Palsigunung</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-right">
-          <div class="timeline-content">
-            <span class="timeline-date">2001</span>
+          <div class="timeline-container timeline-right">
+            <div class="timeline-content">
+              <span class="timeline-date">2001</span>
 
-            <p>Tuhan izinkan, Sdr Boas Pepalem Tarigan di teguhkan pelayanannya sebagai Pendeta Ketiga di GKI
-              Palsigunung.</p>
+              <p>Tuhan izinkan, Sdr Boas Pepalem Tarigan di teguhkan pelayanannya sebagai Pendeta Ketiga di GKI
+                Palsigunung.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-right">
-          <div class="timeline-content">
-            <span class="timeline-date">16 Juli 2021</span>
+          <div class="timeline-container timeline-left">
+            <div class="timeline-content">
+              <span class="timeline-date">16 Juli 2021</span>
 
-            <p>Pdt. Em. S. Patriabara berpulang kembali kepada Bapa di Surga.</p>
+              <p>Pdt. Em. S. Patriabara berpulang kembali kepada Bapa di Surga.</p>
+              
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-left">
-          <div class="timeline-content">
-            <span class="timeline-date"></span>
+          <div class="timeline-container timeline-right">
+            <div class="timeline-content">
+              <span class="timeline-date"></span>
 
-            <p>GKI Palsigunung mempunyai 2 Bakal Jemaat, yaitu Bakal Jemaat Ciracas & Bakal Jemaat Cilodong.</p>
+              <p>GKI Palsigunung mempunyai 2 Bakal Jemaat, yaitu Bakal Jemaat Ciracas & Bakal Jemaat Cilodong.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-right">
-          <div class="timeline-content">
-            <span class="timeline-date">2024</span>
+          <div class="timeline-container timeline-left">
+            <div class="timeline-content">
+              <span class="timeline-date">2024</span>
 
-            <p>1 Mei, Bakal Jemaat Cilodong, Tuhan izinkan untuk diteguhkan dan di lembagakan sebagai Jemaat Dewasa,
-              yaitu: GKI Cilodong.</p>
+              <p>1 Mei, Bakal Jemaat Cilodong, Tuhan izinkan untuk diteguhkan dan di lembagakan sebagai Jemaat Dewasa,
+                yaitu: GKI Cilodong.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="timeline-container timeline-left">
-          <div class="timeline-content">
-            <span class="timeline-date">2025</span>
+          <div class="timeline-container timeline-right">
+            <div class="timeline-content">
+              <span class="timeline-date">2025</span>
 
-            <p>GKI Palsigunung telah beranggotakan lebih dari 2000 anggota Sidi. Semuanya adalah berkat pertolongan
-              Yang Maha Kuasa.</p>
+              <p>GKI Palsigunung telah beranggotakan lebih dari 2000 anggota Sidi. Semuanya adalah berkat pertolongan
+                Yang Maha Kuasa.</p>
+            </div>
           </div>
         </div>
       </div>
-      </p>
-      <button id="close-sejarah-dialog"><span class="close-text">Kembali</span></button>
+      <div class="sejarah-footer">
+        <button id="close-sejarah-dialog" style="margin-bottom: 10px; margin-top: 15px;"><span class="close-text">Kembali</span></button>
+      </div>
     </div>
   </div>
-
-  <script src="script.js"></script>
+  <script src="js/utilities.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/event-handlers.js"></script>
 </body>
 
 </html>

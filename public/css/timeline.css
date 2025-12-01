@@ -1,0 +1,175 @@
+/* --- TIMELINE --- */
+.timeline {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+  border-radius: 2px;
+}
+
+.timeline-container {
+  padding: 10px 40px;
+  position: relative;
+  background: inherit;
+  width: 50%;
+  box-sizing: border-box;
+}
+
+.timeline-container.timeline-left {
+  left: 0;
+}
+
+.timeline-container.timeline-right {
+  left: 50%;
+}
+
+/* The dots on the line */
+.timeline-container::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  right: -10px;
+  background: #fff;
+  border: 4px solid #19191B;
+  /* Match bg color or close to it */
+  top: 24px;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.timeline-container.timeline-right::after {
+  left: -10px;
+}
+
+/* Content Box */
+.timeline-content {
+  padding: 20px 30px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  /* Ensure text is left-aligned */
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Date styling */
+.timeline-date {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #f1c40f;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  font-family: 'Dosis', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* Text styling */
+.timeline-content p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e0e0e0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Arrows pointing to the line */
+.timeline-left .timeline-content::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 24px;
+  width: 0;
+  z-index: 1;
+  right: -10px;
+  border: medium solid white;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent rgba(255, 255, 255, 0.1);
+}
+
+.timeline-right .timeline-content::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 24px;
+  width: 0;
+  z-index: 1;
+  left: -10px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent rgba(255, 255, 255, 0.1) transparent transparent;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media screen and (max-width: 768px) {
+  .timeline::after {
+    left: 31px;
+  }
+
+  .timeline-container {
+    width: 100%;
+    padding-left: 70px;
+    padding-right: 25px;
+  }
+
+  .timeline-container.timeline-right {
+    left: 0;
+  }
+
+  .timeline-container.timeline-left::after,
+  .timeline-container.timeline-right::after {
+    left: 21px;
+  }
+
+  .timeline-left .timeline-content::before {
+    border-width: 10px 10px 10px 0;
+    border-color: transparent rgba(255, 255, 255, 0.1) transparent transparent;
+    left: -10px;
+    right: auto;
+  }
+
+  .timeline-right .timeline-content::before {
+    border-width: 10px 10px 10px 0;
+    border-color: transparent rgba(255, 255, 255, 0.1) transparent transparent;
+    left: -10px;
+  }
+
+  .typing-demo {
+    font-size: 10pt;
+    font-weight: bold;
+    max-width: 80%;
+    margin: 0 auto;
+  }
+
+  .typing-desc {
+    font-family: monospace;
+    font-size: 10pt;
+    gap: 1px;
+    margin-top: 10px;
+  }
+}
