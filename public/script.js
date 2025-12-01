@@ -413,6 +413,20 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Handle the 'UNDUH' button inside qris-details
+  const unduhQrisButton = document.getElementById('unduh-qris-button');
+  if (unduhQrisButton) {
+    unduhQrisButton.addEventListener('click', function() {
+      const imageUrl = 'img/qris.png'; // Path to your QRIS image
+      const link = document.createElement('a');
+      link.href = imageUrl;
+      link.download = 'qris.png'; // Name of the downloaded file
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+  }
+
   const sejarahButton = document.getElementById('sejarah-button');
   if (sejarahButton) {
     sejarahButton.addEventListener('click', function(e) {
