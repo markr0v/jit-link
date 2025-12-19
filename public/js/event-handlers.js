@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (book.isbn) metaHTML += `<div class="meta-item"><span class="meta-label">ISBN</span><span class="meta-value">${book.isbn}</span></div>`;
     if (book.design) metaHTML += `<div class="meta-item"><span class="meta-label">Desain & Layout</span><span class="meta-value">${book.design}</span></div>`;
 
-    const shareUrl = `https://jit.gkipal.id/share/${book.id}.html`;
+    const shareUrl = `https://jit.gkipal.id/publikasi/${book.id}.html`;
     const orderMessage = `Shalom, Saya tertarik dan ingin memesan buku dengan judul ${book.title}\n\n${shareUrl}`;
 
     detailContent.innerHTML = `
