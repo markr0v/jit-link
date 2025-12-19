@@ -2,26 +2,28 @@ const booksData = [
   {
     id: 'ekopedagogi',
     title: 'Ekopedagogi Digital, Peran PAK dalam Mengatasi Krisis Ekologi di Dunia Siber',
-    author: 'Pdt. Dr. Johanes Imanuel Tuwaidan, S.Th, M.Min.',
+    author: '• Pdt. Dr. Johanes Imanuel Tuwaidan',
     publisher: 'PT. DHARMA LEKSANA MEDIA GROUP',
     city: 'Jakarta',
     year: '2025',
     isbn: '(Sedang diajukan)',
     design: 'Tim PWGI Creative Studio',
     description: 'Buku ini membahas tentang integrasi nilai-nilai ekologi dalam sistem pendidikan digital modern. Bagaimana teknologi dapat mendukung kesadaran lingkungan dan keberlanjutan melalui metode pembelajaran yang inovatif.',
-    cover: './img/book/Ekopedagogi Digital.png'
+    cover: './img/book/Ekopedagogi Digital.png',
+    shareFilename: 'ekopedagogi-digital'
   },
   {
     id: 'future-christianity',
     title: 'The Future of Education of Christianity : Learning Beyond The Classroom',
-    author: 'Pdt. Dr. Johanes Imanuel Tuwaidan, S.Th, M.Min. & Dr. Dharma Leksana M.Th, M.Si',
+    author: '• Pdt. Dr. Johanes Imanuel Tuwaidan <br> • Dr. Dharma Leksana M.Th, M.Si',
     publisher: 'PT. DHARMA LEKSANA MEDIA GROUP',
     city: 'Jakarta',
     year: '2025',
     isbn: '(Sedang diajukan)',
     design: 'Tim PWGI Creative Studio',
     description: 'Menjelajahi masa depan pendidikan teologi dan tantangan yang dihadapi oleh institusi Kristen di era globalisasi. Buku ini memberikan panduan strategis untuk mempertahankan relevansi iman dalam dunia akademis yang terus berubah.',
-    cover: './img/book/The Future Education of Christianity.png'
+    cover: './img/book/The Future Education of Christianity.png',
+    shareFilename: 'future-education-christianity'
   }
 ];
 
@@ -160,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const detailContent = document.getElementById('book-detail-content');
     const detailHeaderTitle = document.getElementById('detail-header-title');
     
-    detailHeaderTitle.textContent = 'Detail Publikasi';
+    detailHeaderTitle.textContent = 'Judul Buku';
     
     let metaHTML = '';
     if (book.author) metaHTML += `<div class="meta-item"><span class="meta-label">Penulis</span><span class="meta-value">${book.author}</span></div>`;
@@ -171,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (book.isbn) metaHTML += `<div class="meta-item"><span class="meta-label">ISBN</span><span class="meta-value">${book.isbn}</span></div>`;
     if (book.design) metaHTML += `<div class="meta-item"><span class="meta-label">Desain & Layout</span><span class="meta-value">${book.design}</span></div>`;
 
-    const shareUrl = `https://jit.gkipal.id/publikasi/${book.id}.html`;
+    const shareUrl = `https://jit.gkipal.id/perpustakaan/${book.shareFilename}.html`;
     const orderMessage = `Shalom, Saya tertarik dan ingin memesan buku dengan judul ${book.title}\n\n${shareUrl}`;
 
     detailContent.innerHTML = `
