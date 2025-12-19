@@ -1,0 +1,1 @@
+local test with cloudflare = cloudflared tunnel --url http://localhost:5500

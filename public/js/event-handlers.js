@@ -1,12 +1,39 @@
+const booksData = [
+  {
+    id: 'ekopedagogi',
+    title: 'Ekopedagogi Digital, Peran PAK dalam Mengatasi Krisis Ekologi di Dunia Siber',
+    author: 'Pdt. Dr. Johanes Imanuel Tuwaidan, S.Th, M.Min.',
+    publisher: 'PT. DHARMA LEKSANA MEDIA GROUP',
+    city: 'Jakarta',
+    year: '2025',
+    isbn: '(Sedang diajukan)',
+    design: 'Tim PWGI Creative Studio',
+    description: 'Buku ini membahas tentang integrasi nilai-nilai ekologi dalam sistem pendidikan digital modern. Bagaimana teknologi dapat mendukung kesadaran lingkungan dan keberlanjutan melalui metode pembelajaran yang inovatif.',
+    cover: './img/book/Ekopedagogi Digital.png'
+  },
+  {
+    id: 'future-christianity',
+    title: 'The Future of Education of Christianity : Learning Beyond The Classroom',
+    author: 'Pdt. Dr. Johanes Imanuel Tuwaidan, S.Th, M.Min. & Dr. Dharma Leksana M.Th, M.Si',
+    publisher: 'PT. DHARMA LEKSANA MEDIA GROUP',
+    city: 'Jakarta',
+    year: '2025',
+    isbn: '(Sedang diajukan)',
+    design: 'Tim PWGI Creative Studio',
+    description: 'Menjelajahi masa depan pendidikan teologi dan tantangan yang dihadapi oleh institusi Kristen di era globalisasi. Buku ini memberikan panduan strategis untuk mempertahankan relevansi iman dalam dunia akademis yang terus berubah.',
+    cover: './img/book/The Future Education of Christianity.png'
+  }
+];
+
 document.addEventListener('DOMContentLoaded', function() {
   // Typing animation
   const texts = [
-    "Hardware & Software Development ",
-    "UI/UX Research & Product Design ",
-    "Motion Graphic Animation ",
-    "Internet of Things & Automation ",
-    "AI & Machine Learning ",
-    "Data Analytics & Engineering "
+    // "Hardware & Software Development ",
+    // "UI/UX Research & Product Design ",
+    // "Motion Graphic Animation ",
+    // "Internet of Things & Automation ",
+    // "AI & Machine Learning ",
+    // "Data Analytics & Engineering "
   ];
 
   const typingDemo = document.getElementById('typing-demo');
@@ -101,6 +128,119 @@ document.addEventListener('DOMContentLoaded', function() {
       e.preventDefault();
       document.getElementById('pendidikan-dialog-overlay').classList.add('dialog-open');
       document.body.classList.add('dialog-open');
+    });
+  }
+
+  // Publikasi button functionality
+  const publikasiButton = document.getElementById('publikasi-button');
+  const publikasiShelfContainer = document.getElementById('publikasi-shelf-container');
+  const publikasiDetailContainer = document.getElementById('publikasi-detail-container');
+  const bookShelf = document.getElementById('book-shelf');
+
+  function renderBooks() {
+    if (!bookShelf) return;
+    bookShelf.innerHTML = '';
+    booksData.forEach(book => {
+      const bookItem = document.createElement('div');
+      bookItem.className = 'book-item';
+      bookItem.innerHTML = `
+        <div class="book-cover-container">
+          <img src="${book.cover}" alt="${book.title}" class="book-cover">
+        </div>
+        <div class="book-info-brief">
+          <p class="book-title-brief">${book.title}</p>
+        </div>
+      `;
+      bookItem.addEventListener('click', () => showBookDetail(book));
+      bookShelf.appendChild(bookItem);
+    });
+  }
+
+  function showBookDetail(book) {
+    const detailContent = document.getElementById('book-detail-content');
+    const detailHeaderTitle = document.getElementById('detail-header-title');
+    
+    detailHeaderTitle.textContent = 'Detail Publikasi';
+    
+    let metaHTML = '';
+    if (book.author) metaHTML += `<div class="meta-item"><span class="meta-label">Penulis</span><span class="meta-value">${book.author}</span></div>`;
+    if (book.publisher) metaHTML += `<div class="meta-item"><span class="meta-label">Penerbit</span><span class="meta-value">${book.publisher}</span></div>`;
+    if (book.city) metaHTML += `<div class="meta-item"><span class="meta-label">Kota Terbit</span><span class="meta-value">${book.city}</span></div>`;
+    if (book.year) metaHTML += `<div class="meta-item"><span class="meta-label">Tahun Terbit</span><span class="meta-value">${book.year}</span></div>`;
+    else if (book.date) metaHTML += `<div class="meta-item"><span class="meta-label">Terbit</span><span class="meta-value">${book.date}</span></div>`;
+    if (book.isbn) metaHTML += `<div class="meta-item"><span class="meta-label">ISBN</span><span class="meta-value">${book.isbn}</span></div>`;
+    if (book.design) metaHTML += `<div class="meta-item"><span class="meta-label">Desain & Layout</span><span class="meta-value">${book.design}</span></div>`;
+
+    const shareUrl = `https://jit.gkipal.id/share/${book.id}.html`;
+    const orderMessage = `Shalom, Saya tertarik dan ingin memesan buku dengan judul ${book.title}\n\n${shareUrl}`;
+
+    detailContent.innerHTML = `
+      <div class="book-detail-container">
+        <div class="book-detail-top">
+          <div class="book-detail-cover-wrapper">
+            <img src="${book.cover}" alt="${book.title}" class="book-detail-cover">
+          </div>
+          <div class="book-detail-main-info">
+            <h2 class="book-detail-title">${book.title}</h2>
+            <div class="book-detail-meta-grid">
+              ${metaHTML}
+            </div>
+          </div>
+        </div>
+        <div class="book-detail-description-section">
+          <h3 class="section-title">Sinopsis</h3>
+          <div class="book-detail-description">
+            <p>${book.description}</p>
+          </div>
+        </div>
+        <div class="book-detail-actions">
+          <a href="https://wa.me/62818714416?text=${encodeURIComponent(orderMessage)}" 
+             target="_blank" class="book-order-button">
+            <i class="fab fa-whatsapp"></i>
+            <span>Pesan Buku Sekarang</span>
+          </a>
+        </div>
+      </div>
+    `;
+    
+    publikasiShelfContainer.classList.remove('active');
+    publikasiDetailContainer.classList.add('active');
+  }
+
+  if (publikasiButton) {
+    publikasiButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      renderBooks();
+      publikasiShelfContainer.classList.add('active');
+      publikasiDetailContainer.classList.remove('active');
+      document.getElementById('publikasi-dialog-overlay').classList.add('dialog-open');
+      document.body.classList.add('dialog-open');
+    });
+  }
+
+  // Check for book query param on load
+  const urlParams = new URLSearchParams(window.location.search);
+  const bookId = urlParams.get('book');
+  if (bookId && publikasiButton) {
+    const book = booksData.find(b => b.id === bookId);
+    if (book) {
+      // Simulate opening the publikasi dialog
+      renderBooks();
+      publikasiShelfContainer.classList.add('active');
+      publikasiDetailContainer.classList.remove('active');
+      document.getElementById('publikasi-dialog-overlay').classList.add('dialog-open');
+      document.body.classList.add('dialog-open');
+      
+      // Then show the specific book
+      showBookDetail(book);
+    }
+  }
+
+  const backToShelf = document.getElementById('back-to-shelf');
+  if (backToShelf) {
+    backToShelf.addEventListener('click', function() {
+      publikasiDetailContainer.classList.remove('active');
+      publikasiShelfContainer.classList.add('active');
     });
   }
 
@@ -201,6 +341,14 @@ document.addEventListener('DOMContentLoaded', function() {
   if (closePendidikanDialog) {
     closePendidikanDialog.addEventListener('click', function() {
       document.getElementById('pendidikan-dialog-overlay').classList.remove('dialog-open');
+      document.body.classList.remove('dialog-open');
+    });
+  }
+
+  const closePublikasiDialog = document.getElementById('close-publikasi-dialog');
+  if (closePublikasiDialog) {
+    closePublikasiDialog.addEventListener('click', function() {
+      document.getElementById('publikasi-dialog-overlay').classList.remove('dialog-open');
       document.body.classList.remove('dialog-open');
     });
   }
