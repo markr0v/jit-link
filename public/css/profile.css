@@ -1,14 +1,12 @@
 .profile-picture-container {
-  display: block;
+  display: grid;
+  place-items: center;
   margin-left: auto;
   margin-right: auto;
   height: 200px;
   width: 200px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
@@ -22,8 +20,9 @@
 }
 
 .profile-picture {
+  grid-area: 1 / 1;
   height: auto;
-  max-width: 200px;
+  width: 100%;
   border-radius: 50%
 }
 
@@ -34,6 +33,41 @@
   font-weight: 700;
   color: #FEFFFE;
   font-size: 20px
+}
+
+.profile-gki {
+  display: grid;
+  justify-items: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.profile-gki-img {
+  grid-area: 1 / 1;
+  height: auto;
+  max-width: 270px
+}
+
+.slide-a {
+  animation: fadeA 15s linear infinite;
+}
+
+.slide-b {
+  animation: fadeB 15s linear infinite;
+}
+
+@keyframes fadeA {
+  0%, 46% { opacity: 1; }
+  50% { opacity: 0; }
+  96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeB {
+  0%, 46% { opacity: 0; }
+  50% { opacity: 1; }
+  96% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 .profile-about {
