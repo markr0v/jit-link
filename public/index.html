@@ -48,6 +48,12 @@
 </head>
 
 <body>
+  <!-- Random nature background -->
+  <div class="nature-bg" aria-hidden="true">
+    <div class="nature-layer"></div>
+    <div class="nature-layer"></div>
+  </div>
+
   <br><br>
   <!-- Hidden images for crawlers -->
   <div style="display:none;">
@@ -65,7 +71,10 @@
 
   <!-- Profile name-->
   <div class='profile-name'>
-    <p>Pdt. Dr. Johanes I. Tuwaidan</p>
+    <div class='profile-heading'>
+      <p>Pdt. Dr. Johanes I. Tuwaidan</p>
+      <i>Masa Persiapan Emeritus</i>
+    </div>
     <div class='profile-gki'>
       <img alt='GKI Palsigunung' class='profile-gki-img slide-a' src='./img/GKI_Palsi.png' />
       <img alt='ISDET' class='profile-gki-img slide-b' src='./img/ISDET.png' />
@@ -77,7 +86,7 @@
   </div> -->
 
   <div id='linksbutton'>
-    <div class='profile-about' style="text-align: left; margin-left: 20px;"><b>Informasi</b></div>
+    <div class='profile-about' style="text-align: center;"><b>INFORMASI</b></div>
 
     <a class='links hover' id='whatsapp-button' href='https://api.whatsapp.com/send?phone=62818714416' target='_blank'>
       <i class='fab fa-whatsapp links-in' style=" margin-top: -4px;"></i><b>Whatsapp</b>
@@ -97,20 +106,22 @@
 
     <br><br>
 
-    <div class='profile-about' style="text-align: left; margin-bottom: 20px; margin-left: 20px;"><b>Pelayanan di GKI
-        Palsigunung<br>(1993 - Sekarang)</b></div>
-    <a class='links hover' href='https://gkipalsi.org/wartajemaat' target='_blank'>
-      <i class='fas fa-file-word links-in' style="margin-top: -4px;"></i><b>Warta Jemaat</b>
-    </a>
-    <a class='links hover' href='tel:62218714416' target='_blank'>
-      <i class='fas fa-phone-volume links-in' style="margin-top: -4px;"></i><b>Telepon Kantor</b>
-    </a>
-    <a class='links hover' href='https://maps.app.goo.gl/f4pbgZ9Pqu1K41QC9' target='_blank'>
-      <i class='fa-solid fa-location-dot links-in' style="margin-top: -4px;"></i><b>Alamat</b>
-    </a>
-    <a class='links hover' id='sejarah-button' href='#'>
-      <i class='fas fa-church links-in' style="margin-top: -4px;"></i><b>Riwayat GKIPal</b>
-    </a>
+    <div class='profile-about' style="text-align: center; margin-bottom: 20px;"><b>PELAYANAN DI GKI
+        PALSIGUNUNG<br>(1993 - SEKARANG)</b></div>
+    <div class="links-grid">
+      <a class='links hover' href='https://gkipalsi.org/wartajemaat' target='_blank'>
+        <i class='fas fa-file-word links-in' style="margin-top: -4px;"></i><b>Warta Jemaat</b>
+      </a>
+      <a class='links hover' href='tel:62218714416' target='_blank'>
+        <i class='fas fa-phone-volume links-in' style="margin-top: -4px;"></i><b>Telepon Kantor</b>
+      </a>
+      <a class='links hover' href='https://maps.app.goo.gl/f4pbgZ9Pqu1K41QC9' target='_blank'>
+        <i class='fa-solid fa-location-dot links-in' style="margin-top: -4px;"></i><b>Alamat</b>
+      </a>
+      <a class='links hover' id='sejarah-button' href='#'>
+        <i class='fas fa-church links-in' style="margin-top: -4px;"></i><b>Riwayat GKIPal</b>
+      </a>
+    </div>
   </div>
 
   <footer>
@@ -413,6 +424,7 @@
   <script src="js/dialogs.js?v=20251219"></script>
   <script src="js/theme.js?v=20251219"></script>
   <script src="js/event-handlers.js?v=20251219"></script>
+  <script src="js/nature-background.js?v=20261209"></script>
 </body>
 
 </html>

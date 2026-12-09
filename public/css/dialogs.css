@@ -10,9 +10,9 @@ body.dialog-open {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.33);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  background-color: rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   z-index: 1000;
   pointer-events: all;
   overflow-y: auto;
@@ -27,40 +27,100 @@ body.dialog-open {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: rgba(0, 0, 0, 0.1); /* Slightly transparent background for the dialog box itself */
-  padding: 0;
-  border-radius: 15px;
-  text-align: center;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
   width: 680px;
   max-width: 95%;
+  max-height: 90vh;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  max-height: 90vh;
   overflow: hidden;
+  text-align: center;
+  border-radius: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(10, 14, 24, 0.16);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 30px 70px -30px rgba(0, 0, 0, 0.8);
 }
 
-/* Specific styles for Pendidikan dialog */
-#pendidikan-dialog-box .sejarah-header {
+/* Apple-style continuous corners for the glass panel */
+@supports (corner-shape: squircle) {
+  .dialog-box {
+    border-radius: 50px;
+    corner-shape: squircle;
+  }
+}
+
+.dialog-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared header */
+.dialog-box .sejarah-header {
   position: sticky;
   top: 0;
-  background-color: inherit; /* Inherit background from dialog-box */
   z-index: 10;
-  padding: 15px 20px; /* Add padding matching original dialog */
-  flex-shrink: 0; /* Prevent header from shrinking */
-  display: flex; /* Added for vertical centering */
-  align-items: center; /* Added for vertical centering */
-  justify-content: center; /* Added for horizontal centering */
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 22px 14px;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-#pendidikan-dialog-box .sejarah-header p {
-  margin-bottom: 0;
+.dialog-box .sejarah-header p {
+  margin: 0;
+  text-align: center;
 }
 
-#pendidikan-dialog-box .scrollable-content {
+.dialog-box .sejarah-header b {
+  color: #fff;
+}
+
+/* Shared footer */
+.dialog-box .sejarah-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  flex-shrink: 0;
+  padding: 14px 22px 16px;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.025);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.dialog-box .sejarah-footer button {
+  margin: 0 auto;
+  display: block;
+}
+
+/* Shared content */
+.dialog-box .scrollable-content {
   flex-grow: 1;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px;
+}
+
+/* Specific content spacing */
+#pendidikan-dialog-box .scrollable-content {
   padding: 20px;
 }
 
@@ -68,41 +128,11 @@ body.dialog-open {
   padding: 0 10px;
 }
 
-#pendidikan-dialog-box .sejarah-footer {
-  position: sticky;
-  bottom: 0;
-  background-color: inherit; /* Inherit background from dialog-box */
-  z-index: 10;
-  padding: 15px 20px;
-  flex-shrink: 0;
-  text-align: center;
-}
-
-#pendidikan-dialog-box .sejarah-footer button {
-  margin: 0 auto; /* Center button horizontally */
-  display: block; /* Ensure button takes full width for margin auto to work */
-}
-
-/* Specific styles for Persembahan dialog */
-#persembahan-dialog-box .sejarah-header {
-  position: sticky;
-  top: 0;
-  background-color: inherit; /* Inherit background from dialog-box */
-  z-index: 10;
-  padding: 15px 20px; /* Add padding matching original dialog */
-  flex-shrink: 0; /* Prevent header from shrinking */
-  display: flex; /* Added for vertical centering */
-  align-items: center; /* Added for vertical centering */
-  justify-content: center; /* Added for horizontal centering */
-}
-
-#persembahan-dialog-box .sejarah-header p {
-  margin-bottom: 0;
+#sejarah-dialog-box .scrollable-content {
+  padding: 0 20px;
 }
 
 #persembahan-dialog-box .scrollable-content {
-  flex-grow: 1;
-  overflow-y: auto;
   padding: 20px;
 }
 
@@ -110,22 +140,6 @@ body.dialog-open {
   padding: 0 10px;
 }
 
-#persembahan-dialog-box .sejarah-footer {
-  position: sticky;
-  bottom: 0;
-  background-color: inherit; /* Inherit background from dialog-box */
-  z-index: 10;
-  padding: 15px 20px;
-  flex-shrink: 0;
-  text-align: center;
-}
-
-#persembahan-dialog-box .sejarah-footer button {
-  margin: 0 auto; /* Center button horizontally */
-  display: block; /* Ensure button takes full width for margin auto to work */
-}
-
-/* Specific styles for Persembahan options */
 #persembahan-options,
 #norek-details,
 #qris-details {
@@ -140,95 +154,85 @@ body.dialog-open {
   margin: 10px auto;
   display: block;
   width: 80%;
-  max-width: 350px; /* Increased to better match title width */
-  min-width: 250px; /* Ensure minimum width to match title */
+  max-width: 350px;
+  min-width: 250px;
 }
 
-/* Specific styles for the options buttons in Pilih Jenis Persembahan Kasih */
 #persembahan-options button {
-  width: 280px; /* Specific width for these buttons */
+  width: 280px;
   max-width: none;
 }
 
-/* Desktop-specific button widths for all persembahan sections */
-@media (min-width: 769px) {
-  #persembahan-options button {
-    width: 320px; /* Wider buttons for desktop */
-  }
-
-  #norek-details button,
-  #qris-details button {
-    width: 320px; /* Consistent width for all buttons in these sections on desktop */
-    max-width: none;
-  }
-
-  /* Specific adjustment for the back buttons */
-  #norek-details #back-from-norek,
-  #qris-details #back-from-qris {
-    width: 320px;
-  }
-
-  /* Specific adjustment for the copy/download buttons */
-  #norek-details #salin-norek-dialog,
-  #qris-details #unduh-qris-button {
-    width: 320px;
-  }
-
-  /* Specific adjustment for the salin success dialog */
-  #salin-success-dialog-box button {
-    width: 320px;
-  }
-}
-
-#norek-details .scrollable-content,
-#qris-details .scrollable-content {
-  margin-bottom: 5px;
-  padding-bottom: 5px;
-}
-
-#norek-details .sejarah-footer button,
-#qris-details .sejarah-footer button {
-  margin: 3px auto;
-}
-
-/* Reduce spacing above the buttons container */
-#norek-details .sejarah-footer,
-#qris-details .sejarah-footer {
-  padding-top: 0px;
-}
-
-/* Reduce spacing specifically for the buttons */
-#norek-details .sejarah-footer button,
-#qris-details .sejarah-footer button {
-  margin: 5px auto;
-}
-
-/* Add more gap above the Kembali button */
-#norek-details #back-from-norek,
-#qris-details #back-from-qris {
-  margin-top: 11px;
-}
-
 .dialog-box p {
-  color: #FEFFFE;
-  font-family: sans-serif;
+  color: #fff;
+  font-family: var(--font-sf);
   font-size: 17px;
 }
 
+.dialog-box b {
+  color: #fff;
+}
+
+/* Transparent glass buttons */
 .dialog-box button {
-  background-color: #ffffff00;
-  color: #ffffff;
-  border: solid #fff 0.5px;
-  border-radius: 15px;
-  padding: 10px 20px;
-  font-family: sans-serif;
-  font-size: 17px;
-  cursor: pointer;
-  transition: all .2s;
-  width: 90%;
-  font-weight: bold;
   position: relative;
-  margin: 5px 0;
+  width: 90%;
+  max-width: 360px;
+  margin: 8px auto;
+  padding: 13px 22px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  /* Apple-style capsule button */
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-family: var(--font-sf);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    0 12px 26px -20px rgba(0, 0, 0, 0.75);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.dialog-box button:hover,
+.dialog-box button:focus-visible {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px) scale(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 16px 32px -20px rgba(0, 0, 0, 0.85),
+    0 0 24px -12px rgba(255, 255, 255, 0.35);
+  animation: none;
+}
+
+.dialog-box button:active {
+  transform: scale(0.99);
+}
+
+.dialog-box button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 3px;
+}
+
+.dialog-box button:hover .close-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: #fff;
+  animation: none;
+  font-weight: 600;
 }
 
 .dialog-box .button-container {
@@ -255,74 +259,111 @@ body.dialog-open {
   display: block;
 }
 
+/* Desktop-specific button widths */
+@media (min-width: 769px) {
+  #persembahan-options button {
+    width: 320px;
+  }
 
-.dialog-box button:hover {
-  background-color: #ffffff;
-  animation: rgbAura 3s linear infinite;
+  #norek-details button,
+  #qris-details button,
+  #norek-details #back-from-norek,
+  #qris-details #back-from-qris,
+  #norek-details #salin-norek-dialog,
+  #qris-details #unduh-qris-button {
+    width: 320px;
+    max-width: none;
+  }
+
+  #salin-success-dialog-box button {
+    width: 320px;
+  }
 }
 
-.dialog-box button:hover .close-text {
-  background: linear-gradient(45deg, #cc0000, #cc00cc, #0000cc, #00cccc, #00cc00, #cccc00, #cc0000);
-  background-size: 400% 400%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-  animation: rgbSlide 8s linear infinite;
-  font-weight: bold;
+#norek-details .scrollable-content,
+#qris-details .scrollable-content {
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+}
+
+#norek-details .sejarah-footer button,
+#qris-details .sejarah-footer button {
+  margin: 5px auto;
+}
+
+#norek-details .sejarah-footer,
+#qris-details .sejarah-footer {
+  padding-top: 10px;
+}
+
+#norek-details #back-from-norek,
+#qris-details #back-from-qris {
+  margin-top: 11px;
 }
 
 /* Specific styling for the salin success dialog */
 #salin-success-dialog-box {
-  padding: 25px; /* Add padding to the dialog box */
+  padding: 25px;
 }
 
 #salin-success-dialog-box p {
-  padding: 0 10px 20px 10px; /* Add padding to the text content */
+  padding: 0 10px 20px 10px;
 }
 
 #salin-success-dialog-box button {
   width: 80%;
   max-width: 300px;
-  margin: 20px auto; /* Center the button with margin */
+  margin: 20px auto;
   display: block;
-  padding: 12px 20px; /* Add padding to the button */
+  padding: 12px 20px;
 }
 
-/* Specific sticky styles for Riwayat GKIPal dialog */
+/* Riwayat GKIPal spacing */
 #sejarah-dialog-box .sejarah-header {
-  position: sticky;
-  top: 0;
-  background-color: inherit; /* Inherit background from dialog-box */
-  z-index: 10;
-  padding: 10px 20px; /* Add padding matching original dialog */
-  flex-shrink: 0; /* Prevent header from shrinking */
-  display: flex; /* Added for vertical centering */
-  align-items: center; /* Added for vertical centering */
-  justify-content: center; /* Added for horizontal centering */
-}
-
-#sejarah-dialog-box .sejarah-header p {
-  margin-bottom: 0;
-}
-
-#sejarah-dialog-box .scrollable-content {
-  flex-grow: 1;
-  overflow-y: auto;
-  padding: 0 20px;
+  padding: 10px 20px;
 }
 
 #sejarah-dialog-box .sejarah-footer {
-  position: sticky;
-  bottom: 0;
-  background-color: inherit; /* Inherit background from dialog-box */
-  z-index: 10;
   padding: 10px 20px;
-  flex-shrink: 0;
-  text-align: center;
 }
 
 #sejarah-dialog-box .sejarah-footer button {
-  margin: 0 auto; /* Center button horizontally */
-  display: block; /* Ensure button takes full width for margin auto to work */
+  margin: 0 auto;
+  display: block;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .dialog-box {
+    max-height: 92dvh;
+    border-radius: 28px;
+  }
+
+  @supports (corner-shape: squircle) {
+    .dialog-box {
+      border-radius: 40px;
+      corner-shape: squircle;
+    }
+  }
+
+  .dialog-box .sejarah-header {
+    padding: 15px 18px 12px;
+  }
+
+  .dialog-box .sejarah-footer {
+    padding: 12px 18px 14px;
+  }
+
+  .dialog-box .scrollable-content {
+    padding: 16px;
+  }
+
+  #sejarah-dialog-box .scrollable-content {
+    padding: 0 14px;
+  }
+
+  #persembahan-options button {
+    width: 100%;
+    min-width: 0;
+  }
 }

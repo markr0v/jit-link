@@ -85,7 +85,7 @@
   font-weight: bold;
   color: #f1c40f;
   text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
-  font-family: 'Dosis', sans-serif;
+  font-family: var(--font-sf);
   letter-spacing: 1px;
 }
 
@@ -95,7 +95,7 @@
   font-size: 1rem;
   line-height: 1.6;
   color: #e0e0e0;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sf);
 }
 
 /* Arrows pointing to the line */
@@ -167,7 +167,7 @@
   }
 
   .typing-desc {
-    font-family: monospace;
+    font-family: var(--font-sf);
     font-size: 10pt;
     gap: 1px;
     margin-top: 10px;

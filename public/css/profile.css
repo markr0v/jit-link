@@ -27,53 +27,173 @@
 }
 
 .profile-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 16px 6px;
   text-align: center;
-  padding: 10px;
-  font-family: sans-serif;
+  font-family: var(--font-sf);
   font-weight: 700;
   color: #FEFFFE;
-  font-size: 20px
 }
 
+.profile-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-name p {
+  margin: 0;
+  font-size: clamp(22px, 4.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  background-image: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.62) 34%,
+    rgba(255, 255, 255, 0.98) 48%,
+    rgba(255, 255, 255, 0.62) 62%,
+    rgba(255, 255, 255, 0.55) 100%
+  );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.2);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 8px 20px rgba(0, 0, 0, 0.25));
+  text-wrap: balance;
+  animation: profile-sheen 12s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes profile-sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-name p {
+    animation: none;
+  }
+}
+
+.profile-heading > i {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 22px -18px rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+}
+
+.profile-heading > i::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+}
+
+/* No glass panel here - just the logos, which crossfade in place */
 .profile-gki {
   display: grid;
   justify-items: center;
-  margin-left: auto;
-  margin-right: auto;
+  align-items: center;
+  margin: 0 auto;
 }
 
 .profile-gki-img {
   grid-area: 1 / 1;
   height: auto;
-  max-width: 270px
+  max-width: 250px;
 }
 
+@media (max-width: 548px) {
+  .profile-name {
+    gap: 13px;
+    padding: 14px 12px 4px;
+  }
+
+  .profile-name p {
+    /* Slightly smaller so the full name fits on one line down to 320px */
+    font-size: clamp(17px, 5.6vw, 25px);
+    max-width: 100%;
+  }
+
+  .profile-heading > i {
+    padding: 6px 13px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .profile-gki-img {
+    max-width: 220px;
+  }
+}
+
+/* Portraits and logos are cut-outs with transparent surroundings, so the
+   pair cross-dissolves: as one fades out the other fades in. A longer,
+   eased fade keeps the swap from flashing. */
 .slide-a {
-  animation: fadeA 15s linear infinite;
+  animation: fadeA 16s ease-in-out infinite;
+  will-change: opacity;
 }
 
 .slide-b {
-  animation: fadeB 15s linear infinite;
+  animation: fadeB 16s ease-in-out infinite;
+  will-change: opacity;
 }
 
 @keyframes fadeA {
-  0%, 46% { opacity: 1; }
+  0%, 35% { opacity: 1; }
   50% { opacity: 0; }
-  96% { opacity: 0; }
+  85% { opacity: 0; }
   100% { opacity: 1; }
 }
 
 @keyframes fadeB {
-  0%, 46% { opacity: 0; }
+  0%, 35% { opacity: 0; }
   50% { opacity: 1; }
-  96% { opacity: 1; }
+  85% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 .profile-about {
   text-align: center;
   padding: 2px;
-  font-family: Dosis, sans-serif;
+  font-family: var(--font-sf);
   color: #FEFFFE;
   font-size: 15px;
   letter-spacing: 2px
@@ -87,7 +207,7 @@
   color: #FEFFFE;
   font-size: 16px;
   font-weight: normal;
-  font-family: sans-serif;
+  font-family: var(--font-sf);
 }
 
 .description {

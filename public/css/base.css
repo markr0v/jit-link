@@ -1,26 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins&family=Dosis:wght@100&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@10&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Apple San Francisco first; Inter is the closest fallback off-Apple devices */
+  --font-sf: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
 
 html,
 body {
+  width: 100%;
+  min-height: 100%;
   overflow-x: hidden;
+  font-family: var(--font-sf);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 body {
   position: relative;
 }
 
+/* ------------------------------------------------------------
+   Local bukit.jpg background is disabled (it caused a glitch).
+   The file is kept in ./img; the nature slideshow and the dark
+   backdrop below are used instead.
+   ------------------------------------------------------------
 body::before {
   content: '';
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
+  height: 100lvh;
   background: url(../img/bukit.jpg) no-repeat center center;
   background-size: cover;
   z-index: -2;
-  /* Push it further back */
   animation: pan-image 20s linear infinite alternate;
   transform: scale(1.4);
 }
@@ -39,6 +62,19 @@ body.scrolling body::before {
   animation-play-state: paused;
   transform: scale(1.4) translateY(calc(var(--scrollY, 0) * 0.5));
 }
+*/
+
+/* Dark backdrop shown for the moment before the first photo loads.
+   html keeps the color (canvas); body must stay transparent so it does
+   not paint over the fixed .nature-bg / body::after layers that sit at
+   negative z-index (Bootstrap would otherwise paint body white). */
+html {
+  background-color: #0e1411;
+}
+
+body {
+  background-color: transparent;
+}
 
 body::after {
   content: '';
@@ -54,11 +90,127 @@ body::after {
   /* Place it on top of the ::before pseudo-element */
 }
 
-@media (max-width: 768px) {
+/* ---------- Random nature background ---------- */
+.nature-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Cover the full mobile viewport too, including when the browser
+     toolbars collapse (lvh) and as a fallback in older browsers (vh). */
+  height: 100vh;
+  height: 100dvh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.nature-layer {
+  position: absolute;
+  inset: -8%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 2.4s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes bg-pan-up {
+  from {
+    transform: scale(1.14) translate3d(0, 3.5%, 0);
+  }
+
+  to {
+    transform: scale(1.2) translate3d(0, -3.5%, 0);
+  }
+}
+
+@keyframes bg-pan-down {
+  from {
+    transform: scale(1.14) translate3d(0, -3.5%, 0);
+  }
+
+  to {
+    transform: scale(1.2) translate3d(0, 3.5%, 0);
+  }
+}
+
+@keyframes bg-pan-left {
+  from {
+    transform: scale(1.14) translate3d(3.5%, 0, 0);
+  }
+
+  to {
+    transform: scale(1.2) translate3d(-3.5%, 0, 0);
+  }
+}
+
+@keyframes bg-pan-right {
+  from {
+    transform: scale(1.14) translate3d(-3.5%, 0, 0);
+  }
+
+  to {
+    transform: scale(1.2) translate3d(3.5%, 0, 0);
+  }
+}
+
+@keyframes bg-zoom-in {
+  from {
+    transform: scale(1.05) translate3d(-1.5%, 1%, 0);
+  }
+
+  to {
+    transform: scale(1.22) translate3d(1.5%, -1%, 0);
+  }
+}
+
+@keyframes bg-zoom-out {
+  from {
+    transform: scale(1.22) translate3d(1.5%, -1%, 0);
+  }
+
+  to {
+    transform: scale(1.05) translate3d(-1.5%, 1%, 0);
+  }
+}
+
+@keyframes bg-drift-a {
+  from {
+    transform: scale(1.16) translate3d(-2.5%, 2.5%, 0);
+  }
+
+  to {
+    transform: scale(1.16) translate3d(2.5%, -2.5%, 0);
+  }
+}
+
+@keyframes bg-drift-b {
+  from {
+    transform: scale(1.16) translate3d(2.5%, -2.5%, 0);
+  }
+
+  to {
+    transform: scale(1.16) translate3d(-2.5%, 2.5%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nature-layer {
+    animation: none !important;
+    transition-duration: 1.2s;
+  }
+}
+
+/* @media (max-width: 768px) {
   body::before {
     animation-duration: 8s;
   }
-}
+} */
 
 @keyframes rgbAura {
   0% {
